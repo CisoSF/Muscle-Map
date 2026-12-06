@@ -154,17 +154,59 @@ textarea{width:100%;min-height:70px;padding:10px;border-radius:10px;border:1px s
 .wk:disabled{opacity:.45}
 .wkbt{display:flex;gap:10px;margin-top:4px}
 .wkbt .btn{margin-top:0}
+
+/* ---- Redesign da aba Corpo ---- */
+h1{font-size:26px;letter-spacing:-.3px}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#cld{font-size:19px;opacity:.9}
+.m,.m.hl{fill:var(--mu);stroke:var(--bg);stroke-width:1.1;filter:none}
+.m:hover,.m.ho{fill:color-mix(in srgb,var(--mu) 82%,var(--tx));filter:none}
+.m.sel{fill:var(--ac);stroke:color-mix(in srgb,var(--ac) 65%,#fff);stroke-width:.9;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--ac) 55%,transparent))}
+.o{opacity:.28}
+.m.sel+.o,.m.sel+.o+.o{opacity:1}
+.lbl{pointer-events:none}
+.lbl text{fill:var(--ac);font:700 8.5px system-ui,sans-serif;text-transform:none;letter-spacing:0}
+.lbl line{stroke:var(--ac);stroke-width:.7}
+.lbl circle{fill:var(--ac)}
+#today{padding:14px 16px;border-radius:16px}
+.tdl{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tdk{font-size:13px;color:var(--ac);display:flex;align-items:center;gap:7px}
+.tdk .dot{width:7px;height:7px;border-radius:50%;background:var(--ac);display:inline-block}
+#today .tdt{font-size:19px;font-weight:700;margin-top:4px;line-height:1.25}
+.tde{flex:none;white-space:nowrap}
+#sheet{position:fixed;left:0;right:0;bottom:var(--tabh,52px);z-index:6;max-width:560px;margin:0 auto;height:46vh;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--ln);border-bottom:0;border-radius:22px 22px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.35);transform:translateY(calc(100% + var(--tabh,52px)));visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s}
+#sheet.open{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s}
+#shh{padding:10px 0 6px;cursor:pointer;touch-action:none;flex:none}
+#shh i{display:block;width:44px;height:5px;border-radius:9px;background:var(--mu);margin:0 auto}
+#shb{flex:none;padding:0 16px}
+.shh2{display:flex;align-items:center;gap:10px}
+.shh2 h2{font-size:23px;margin:0;color:var(--tx)}
+.shh2 .cnt{background:var(--bg);border:1px solid var(--ln);border-radius:99px;padding:2px 11px;font-size:13px;font-weight:700}
+.shh2 select{margin-left:auto}
+.shn{font-size:12px;color:var(--ac);margin-top:4px}
+.sch{position:relative;margin:10px 0 4px}
+.sch svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;max-height:none;stroke:var(--mut);fill:none;stroke-width:2;stroke-linecap:round}
+.sch input{padding-left:38px;border-radius:12px}
+#shl{flex:1;overflow-y:auto;padding:0 16px 10px;overscroll-behavior:contain}
+.ex2{display:flex;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--ln)}
+.ex2.hid{display:none}
+.exl{flex:1;min-width:0}
+.exl b{display:block;font-size:17px}
+.exs{color:var(--mut);font-size:14px;margin-top:2px}
+.exs .pr{margin:0 0 0 6px}
+.exd{display:none;color:var(--mut);font-size:12px;margin-top:5px}
+.ex2.open .exd{display:block}
+.add2{flex:none;background:var(--ac);color:#fff;border:0;border-radius:99px;padding:9px 15px;font-weight:700;font-size:14px}
 </style>
 </head>
 <body>
-<h1>Muscle <span>Map</span></h1>
-<p class="sub" id="who">Toque num músculo para ver os treinos</p>
+<div class="hdr"><h1>Muscle <span>Map</span></h1><span id="cld" role="img" aria-label="Estado da sincronização"></span></div>
+<p class="sub" id="who">Toque num músculo para ver os exercícios</p>
 
 <section id="v-body">
   <div class="card" id="today" style="margin:0 0 10px"></div>
   <div class="seg"><button id="bf" class="on">Frente</button><button id="bb">Costas</button></div>
   <svg id="svg" viewBox="0 0 200 390" role="img" aria-label="Corpo humano interativo"></svg>
-  <div class="card" id="panel"><h2>Selecione um músculo</h2><small style="color:var(--mut)">Os exercícios do grupo aparecem aqui.</small></div>
 </section>
 
 <section id="v-plan" class="hid">
@@ -247,6 +289,7 @@ textarea{width:100%;min-height:70px;padding:10px;border-radius:10px;border:1px s
   <div class="card"><h2>Conta</h2><div id="acct"></div></div>
 </section>
 <div id="onb" class="ov"><div class="bx"></div></div>
+<div id="sheet" aria-hidden="true"><div id="shh" role="button" aria-label="Fechar lista de exercícios"><i></i></div><div id="shb"></div><div id="shl"></div></div>
 <div id="wk" hidden></div>
 <div id="login" hidden><div class="lbx">
 <h1>Muscle <span>Map</span></h1>
@@ -910,6 +953,8 @@ async function flush(kind){
   w.busy=false;updateSync();
 }
 function updateSync(){
+  const cl=$("#cld");
+  if(cl){const busy=Object.values(W).some(w=>w.busy||w.dirty);cl.textContent=!cloud?"📱":!cloudW?"👀":syncErr?"⚠️":busy?"☁️…":"☁️✓";cl.title=!cloud?"Salvo só neste aparelho":syncErr?"Não foi possível sincronizar":busy?"Salvando…":"Sincronizado com sua conta"}
   const e=$("#sync");if(!e)return;e.textContent="";
   let t;
   if(!cloud)t="📱 Salvo só neste aparelho. Entre na sua conta para sincronizar.";
@@ -1092,30 +1137,68 @@ function body(svg,v,cls,click){
     e.onclick=()=>click(k);e.onmouseenter=()=>all().forEach(x=>x.classList.add("ho"));e.onmouseleave=()=>all().forEach(x=>x.classList.remove("ho"))});
 }
 function draw(){
-  const t=plan[today],hl=t.rest?[]:t.groups;
-  body($("#svg"),view,k=>k===sel?" sel":hl.includes(k)?" hl":"",pick);
+  body($("#svg"),view,k=>k===sel?" sel":"",pick);
+  addLabel();
 }
+function addLabel(){
+  const svg=$("#svg"),old=svg.querySelector(".lbl");if(old)old.remove();
+  if(!sel||!svg.getBoundingClientRect().width)return;
+  const els=[...svg.querySelectorAll(".m.sel")],ctm=svg.getScreenCTM();if(!els.length||!ctm)return;
+  const inv=ctm.inverse();let best=null;
+  els.forEach(e=>{const r=e.getBoundingClientRect(),p=svg.createSVGPoint();p.x=r.left+r.width/2;p.y=r.top+r.height/2;const q=p.matrixTransform(inv);if(!best||q.x>best.x)best=q});
+  const ns="http://www.w3.org/2000/svg",g=document.createElementNS(ns,"g");g.setAttribute("class","lbl");
+  const t=document.createElementNS(ns,"text");t.textContent=N[sel];t.setAttribute("x","197");t.setAttribute("y",String(best.y+3));t.setAttribute("text-anchor","end");
+  g.append(t);svg.append(g);
+  const w=t.getComputedTextLength?t.getComputedTextLength():36,x2=197-w-5;
+  if(x2>best.x+3){
+    const ln=document.createElementNS(ns,"line");ln.setAttribute("x1",String(best.x));ln.setAttribute("y1",String(best.y));ln.setAttribute("x2",String(x2));ln.setAttribute("y2",String(best.y));
+    const c=document.createElementNS(ns,"circle");c.setAttribute("cx",String(best.x));c.setAttribute("cy",String(best.y));c.setAttribute("r","1.5");
+    g.append(ln,c);
+  }
+}
+function setTabH(){const t=$(".tabs");if(t)document.documentElement.style.setProperty("--tabh",t.offsetHeight+"px")}
+setTabH();addEventListener("resize",setTabH);
+function closeSheet(){
+  const s=$("#sheet");if(!s.classList.contains("open")&&!sel)return;
+  s.classList.remove("open");s.setAttribute("aria-hidden","true");$("#v-body").style.paddingBottom="";
+  if(sel){sel=null;draw()}
+}
+(function(){
+  const s=$("#sheet"),h=$("#shh");let y0=null,dy=0;
+  h.addEventListener("touchstart",e=>{y0=e.touches[0].clientY;dy=0;s.style.transition="none"},{passive:true});
+  h.addEventListener("touchmove",e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);s.style.transform="translateY("+dy+"px)"},{passive:true});
+  h.addEventListener("touchend",()=>{if(y0==null)return;y0=null;s.style.transition="";s.style.transform="";if(dy>80)closeSheet()});
+  h.onclick=closeSheet;
+})();
 function pick(k){
   sel=k;draw();
-  const p=$("#panel");p.textContent="";
-  const hd=el("div","ph");hd.append(el("h2",null,N[k]));
-  const lb=el("label",null,"Adicionar em");
-  const s=el("select","inp sm");s.setAttribute("aria-label","Dia do treino");
+  const hb=$("#shb"),L=$("#shl");hb.textContent="";L.textContent="";
+  const hd=el("div","shh2");hd.append(el("h2",null,N[k]),el("span","cnt",String(E[k].length)));
+  const s=el("select","inp sm");s.setAttribute("aria-label","Adicionar no treino de");s.title="Adicionar no treino de…";
   DL.forEach((n,i)=>{const o=el("option",null,n);o.value=i;if(i===pd)o.selected=true;s.append(o)});
-  s.onchange=()=>{pd=+s.value};
-  lb.append(s);hd.append(lb);p.append(hd);
-  if(PRIO[sex()].includes(k)){const st=el("small",null,"⭐ Grupo em destaque nas sugestões para o seu perfil");st.style.color="var(--ac)";p.append(st)}
-  const q=el("input","inp");q.placeholder="Buscar entre "+E[k].length+" exercícios…";q.style.margin="0 0 6px";q.oninput=()=>{const v=nkey(q.value);p.querySelectorAll(".ex").forEach(e=>e.classList.toggle("hid",!!v&&!e.dataset.n.includes(v)))};p.append(q);
+  s.onchange=()=>{pd=+s.value};hd.append(s);hb.append(hd);
+  if(PRIO[sex()].includes(k))hb.append(el("div","shn","⭐ Grupo em destaque nas sugestões para o seu perfil"));
+  const sc=el("div","sch"),ns="http://www.w3.org/2000/svg",ic=document.createElementNS(ns,"svg");
+  ic.setAttribute("viewBox","0 0 24 24");ic.setAttribute("aria-hidden","true");
+  const c1=document.createElementNS(ns,"circle");c1.setAttribute("cx","11");c1.setAttribute("cy","11");c1.setAttribute("r","7");
+  const l1=document.createElementNS(ns,"path");l1.setAttribute("d","M20 20l-3.5-3.5");ic.append(c1,l1);
+  const q=el("input","inp");q.type="search";q.placeholder="Buscar entre "+E[k].length+" exercícios…";q.setAttribute("aria-label","Buscar exercício");
+  q.oninput=()=>{const v=nkey(q.value);L.querySelectorAll(".ex2").forEach(e=>e.classList.toggle("hid",!!v&&!e.dataset.n.includes(v)))};
+  sc.append(ic,q);hb.append(sc);
   E[k].forEach(x=>{
     const [n,sr,eq,lv,tip]=x.split("|");
-    const d=el("div","ex");d.dataset.n=nkey(n);
-    const add=el("button","add1","+ Treino");add.onclick=()=>addFromLib(k,n,sr);
-    const b=el("b",null,n);
-    const t=el("div");
-    [sr,eq,lv].forEach(v=>t.append(el("span","tag",v)));t.append(prChip(n));
-    d.append(add,b,t,el("small",null,tip));p.append(d);
+    const r=el("div","ex2");r.dataset.n=nkey(n);
+    const l=el("div","exl");l.append(el("b",null,n));
+    const sub=el("div","exs",[sr,lv].filter(Boolean).join(" · "));sub.append(prChip(n));l.append(sub);
+    const det=[eq,tip].filter(Boolean).join(" · ");if(det)l.append(el("div","exd",det));
+    l.onclick=()=>r.classList.toggle("open");
+    const add=el("button","add2","+ Treino");add.onclick=()=>addFromLib(k,n,sr);
+    r.append(l,add);L.append(r);
   });
-  p.scrollIntoView({behavior:"smooth",block:"nearest"});
+  L.scrollTop=0;
+  const sh=$("#sheet");setTabH();sh.classList.add("open");sh.setAttribute("aria-hidden","false");
+  $("#v-body").style.paddingBottom=sh.offsetHeight+"px";
+  scrollTo({top:0,behavior:"smooth"});
 }
 function addFromLib(k,n,sr){
   const d=plan[pd];
@@ -1129,13 +1212,15 @@ $("#bf").onclick=()=>setView("f");$("#bb").onclick=()=>setView("b");
 // ---- Card "Hoje" na aba Corpo ----
 function renderToday(){
   const c=$("#today");c.textContent="";const d=plan[today];
-  const h=el("div","p");h.append(el("b",null,"Hoje · "+DL[today]));
-  const a=el("a",null,"Editar");a.onclick=()=>{pd=today;tab(2)};h.append(a);c.append(h);
+  const row=el("div","tdl"),left=el("div"),lab=el("div","tdk");
+  lab.append(el("i","dot"),document.createTextNode("Hoje · "+DL[today]+(!d.rest&&d.name?" · "+d.name:"")));
   let t;
   if(d.rest)t="Dia de descanso 💤";
   else if(!d.groups.length&&!d.ex.length)t="Nenhum treino montado para hoje.";
-  else t=(d.name?d.name+" — ":"")+(gnames(d)||"Sem grupos")+" · "+d.ex.length+" exercício"+(d.ex.length===1?"":"s");
-  c.append(el("div","tdt",t));
+  else t=gnames(d)||d.ex.length+" exercício"+(d.ex.length===1?"":"s");
+  left.append(lab,el("div","tdt",t));
+  const a=el("button","lnk tde","✎ Editar");a.onclick=()=>{pd=today;tab(2)};
+  row.append(left,a);c.append(row);
   draw();
 }
 
@@ -1365,8 +1450,9 @@ function wkPost(res){
 
 // ---- Abas ----
 const V=["#v-body","#v-plan","#v-rank","#v-feed","#v-prof"];
-const SUB=["Toque num músculo para ver os treinos","Monte o treino de cada dia da semana","Ranking de PRs por exercício","Feed da comunidade","Seu perfil e PRs"];
+const SUB=["Toque num músculo para ver os exercícios","Monte o treino de cada dia da semana","Ranking de PRs por exercício","Feed da comunidade","Seu perfil e PRs"];
 function tab(n){
+  if(n!==1)closeSheet();
   V.forEach((s,i)=>$(s).classList.toggle("hid",i!==n-1));
   [1,2,3,4,5].forEach(i=>$("#t"+i).classList.toggle("on",i===n));
   $(".sub").textContent=SUB[n-1];
