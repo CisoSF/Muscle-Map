@@ -202,7 +202,7 @@ h1{font-size:26px;letter-spacing:-.3px}
 :root{--ok:#1c9a5f}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ok:#43d08f}}
 :root[data-theme="dark"]{--ok:#43d08f}
-body.pg2 .hdr,body.pg2 .sub,body.pg3 .hdr,body.pg3 .sub{display:none}
+body.pg2 .hdr,body.pg2 .sub,body.pg3 .hdr,body.pg3 .sub,body.pg4 .hdr,body.pg4 .sub{display:none}
 .ic{display:inline-flex;width:18px;height:18px;flex:none;vertical-align:-3px}
 .ic svg{width:100%;height:100%;max-height:none;margin:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #v-plan button,#lib button,#v-plan input,#lib input{font-family:inherit}
@@ -428,6 +428,45 @@ button.gt .ic{width:12px;height:12px;opacity:.65}
 .rnm{flex:1;min-width:0;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rkg{flex:none;font-size:17px;font-weight:700;white-space:nowrap}
 #v-rank button:focus-visible,#v-rank .rjc:focus-within{outline:2px solid var(--ac);outline-offset:2px}
+
+/* Redesign da aba Feed */
+#v-feed button,#v-feed textarea{font-family:inherit}
+#v-feed button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.fcmp{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:16px}
+.fcmp textarea{display:block;border:0;background:none;padding:0;min-height:88px;font-size:17px;line-height:1.4;resize:none;outline:0;border-radius:0}
+.fcmp textarea::placeholder{color:var(--mut)}
+.fcnt{text-align:right;font-size:12px;color:var(--mut);margin-top:4px}
+.fcnt:empty{display:none}
+.fprev{position:relative;width:72px;height:72px;margin-top:12px}
+.fprev img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block;border:1px solid var(--ln)}
+.fprevx{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;border:0;background:var(--tx);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.fprevx .ic{width:14px;height:14px}
+.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.fchip{display:inline-flex;align-items:center;gap:6px;padding:9px 10px;border-radius:10px;border:1px solid var(--ln);background:none;color:var(--mut);font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer}
+.fchip .ic{width:17px;height:17px}
+@media (max-width:370px){.fcmp{padding:14px}.fchip{padding:8px 7px;font-size:12.5px;gap:4px}.fchip .ic{width:15px;height:15px}.fpub{padding:11px 12px;font-size:14px}.fbar{gap:6px}}
+.fpub{margin-left:auto;padding:12px 18px;border-radius:12px;font-size:15px;cursor:pointer}
+#fhint{font-size:12px;color:var(--mut)}
+#fhint:not(:empty){margin-top:10px}
+.post{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:16px;margin-top:12px}
+.ph2{display:flex;align-items:center;gap:8px}
+.pwho{display:flex;align-items:center;gap:12px;flex:1;min-width:0;padding:0;border:0;background:none;color:var(--tx);text-align:left;cursor:pointer}
+.pwho .av{width:44px;height:44px}
+.pwho .nm2{min-width:0}
+.pwho b{display:block;font-size:17px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pwho small{display:block;color:var(--mut);font-size:13px;margin-top:1px}
+.pdel{flex:none;width:36px;height:36px;border-radius:10px;border:0;background:none;color:var(--mut);display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.pdel:hover{color:#e5484d}
+.pdel .ic{width:20px;height:20px}
+.pbody{display:flex;gap:12px;align-items:flex-start;margin-top:14px}
+.ptx{flex:1;min-width:0;white-space:pre-wrap;word-break:break-word;font-size:17px;line-height:1.4}
+.fth{flex:none;width:84px;height:84px;border-radius:12px;overflow:hidden;border:1px solid var(--ln);padding:0;background:color-mix(in srgb,var(--mut) 15%,var(--card));color:var(--mut);font-size:11px;text-align:center;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.fth img{width:100%;height:100%;object-fit:cover;display:block}
+.fchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.fch{display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:7px 12px;border-radius:10px;font-size:14px;font-weight:600;color:var(--mut);border:1px solid var(--ln);background:var(--bg)}
+.fch .ic{width:17px;height:17px}
+.fch span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fch.gold{color:var(--gold);background:color-mix(in srgb,var(--gold) 15%,var(--card));border-color:color-mix(in srgb,var(--gold) 40%,transparent)}
 </style>
 </head>
 <body>
@@ -503,12 +542,18 @@ button.gt .ic{width:12px;height:12px;opacity:.65}
 </section>
 
 <section id="v-feed" class="hid">
-  <div class="card" style="margin-top:0">
-    <textarea id="txt" maxlength="500" placeholder="Compartilhe seu treino ou uma dica..."></textarea>
+  <div class="rkh"><div><h1>Feed</h1><p class="rsub">Comunidade Muscle Map</p></div><span class="rcld loc" id="fcld" role="img" aria-label="Estado da sincronização"></span></div>
+  <div class="fcmp">
+    <textarea id="txt" maxlength="500" placeholder="Compartilhe seu treino ou uma dica..." aria-label="Escreva sua publicação"></textarea>
+    <div class="fcnt" id="cnt"></div>
     <input type="file" id="fotoIn" accept="image/*" hidden>
-    <div id="fprev" hidden style="position:relative;margin:8px 0"><img id="fprevimg" alt="" style="max-width:100%;max-height:200px;border-radius:10px;display:block"><button id="fprevx" aria-label="Remover foto" style="position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:15px">✕</button></div>
-    <div class="row"><span><button class="lnk" id="fotoBtn" style="margin-right:10px">📷 Foto</button><span id="cnt">0/500</span></span><span><button class="lnk" id="share" style="margin-right:10px">Compartilhar treino de hoje</button><button class="btn" id="pub">Publicar</button></span></div>
-    <div id="fhint" style="font-size:12px;color:var(--mut);margin-top:6px"></div>
+    <div id="fprev" class="fprev" hidden><img id="fprevimg" alt="Foto anexada"><button type="button" class="fprevx" id="fprevx" aria-label="Remover foto"></button></div>
+    <div class="fbar">
+      <button type="button" class="fchip" id="fotoBtn"><span>Foto</span></button>
+      <button type="button" class="fchip" id="share"><span>Treino de hoje</span></button>
+      <button type="button" class="btn fpub" id="pub">Publicar</button>
+    </div>
+    <div id="fhint"></div>
   </div>
   <div id="feed"></div>
 </section>
@@ -1113,7 +1158,7 @@ function sharePR(res){
   const t=res.type==="pr"
     ?"🏆 Novo PR no "+res.name+": "+fkg(res.kg)+" (antes "+fkg(res.prev)+", +"+fkg(res.kg-res.prev)+")! 💪"
     :"🏆 PR registrado no "+res.name+": "+fkg(res.kg)+" 💪";
-  tab(4);$("#txt").value=t.slice(0,500);$("#cnt").textContent=$("#txt").value.length+"/500";$("#txt").focus();
+  tab(4);$("#txt").value=t.slice(0,500);cntUpd();$("#txt").focus();
 }
 // chamado quando a carga de um exercício é confirmada (ao sair do campo / Enter)
 function commitLoad(x){
@@ -1181,7 +1226,7 @@ function updateSync(){
   else{t="Salvo na nuvem";k="ok";i="cloudok"}
   p.className="spill "+k;p.textContent="";p.append(ico(i),tnode(t));
   p.title=!cloud?"Entre na sua conta para sincronizar":"";
-  const rc=$("#rcld");if(rc){rc.className="rcld "+k;rc.textContent="";rc.append(ico(i));rc.title=t}
+  ["#rcld","#fcld"].forEach(q=>{const rc=$(q);if(rc){rc.className="rcld "+k;rc.textContent="";rc.append(ico(i));rc.title=t}});
 }
 function cleanPR(r){
   if(!r||typeof r.n!=="string"||typeof r.kg!=="number"||!(r.kg>0)||r.kg>1000)return null;
@@ -1463,7 +1508,10 @@ const IC={
   warn:'<path d="M12 8v5M12 16.5v.5M10.3 4.5L3.5 17a2 2 0 001.7 3h13.6a2 2 0 001.7-3L13.7 4.5a2 2 0 00-3.4 0z"/>',
   x:'<path d="M6 6l12 12M18 6L6 18"/>',
   cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>',
-  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>'
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  camera:'<path d="M4 8.5A1.5 1.5 0 015.5 7H8l1.2-2h5.6L16 7h2.5A1.5 1.5 0 0120 8.5v9a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 17.5z"/><circle cx="12" cy="13" r="3.5"/>',
+  dumbbell:'<path d="M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12"/>',
+  trophy:'<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H5v1a3 3 0 003 3M16 6h3v1a3 3 0 01-3 3M12 13v4M8.5 20h7M10 17h4"/>'
 };
 const ico=n=>{const w=document.createElement("span");w.className="ic";w.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>';return w};
 const tnode=s=>document.createTextNode(s);
@@ -1869,7 +1917,7 @@ function wkPost(res){
   const gain=r=>r.type==="pr"?r.kg-r.prev:0,best=nw.slice().sort((a,b)=>gain(b)-gain(a))[0];
   pendingPR=best?{ex:best.name.slice(0,60),kg:best.kg,prev:best.prev}:null;
   wkClose();
-  tab(4);$("#txt").value=t.slice(0,500);$("#cnt").textContent=$("#txt").value.length+"/500";$("#txt").focus();
+  tab(4);$("#txt").value=t.slice(0,500);cntUpd();$("#txt").focus();
 }
 
 // ---- Abas ----
@@ -1880,7 +1928,7 @@ function tab(n){
   V.forEach((s,i)=>$(s).classList.toggle("hid",i!==n-1));
   [1,2,3,4,5].forEach(i=>$("#t"+i).classList.toggle("on",i===n));
   $(".sub").textContent=SUB[n-1];
-  document.body.classList.toggle("pg2",n===2);document.body.classList.toggle("pg3",n===3);
+  document.body.classList.toggle("pg2",n===2);document.body.classList.toggle("pg3",n===3);document.body.classList.toggle("pg4",n===4);
   if(n===1)renderToday();
   if(n===2)renderPlan();
   if(n===3)renderRank();
@@ -1888,7 +1936,8 @@ function tab(n){
   scrollTo(0,0);
 }
 $("#t1").onclick=()=>tab(1);$("#t2").onclick=()=>tab(2);$("#t3").onclick=()=>tab(3);$("#t4").onclick=()=>tab(4);$("#t5").onclick=()=>tab(5);
-$("#txt").oninput=e=>$("#cnt").textContent=e.target.value.length+"/500";
+function cntUpd(){const n=$("#txt").value.length;$("#cnt").textContent=n>=400?n+"/500":""}
+$("#txt").oninput=cntUpd;
 
 // ---- Feed (db compartilhado entre usuários logados) ----
 // Cada pessoa tem um documento posts/<seu id> com a lista das suas publicações.
@@ -1915,17 +1964,26 @@ function compress(file){return new Promise((res,rej)=>{
   img.src=url;
 })}
 function clearFoto(){pendingFoto=null;$("#fprev").hidden=true;$("#fprevimg").removeAttribute("src")}
+function openFoto(src){
+  const d=$("#dlg"),bx=d.firstElementChild;bx.textContent="";
+  const i=new Image();i.alt="Foto da publicação";i.src=src;i.style.cssText="width:100%;display:block;border-radius:10px";
+  bx.style.cssText="padding:8px;max-width:520px";bx.append(i);
+  d.onclick=()=>{d.classList.remove("show");bx.style.cssText=""};
+  d.classList.add("show");
+}
 function fotoEl(id){
-  const w=el("div");w.style.cssText="margin-top:8px;border-radius:10px;overflow:hidden;background:rgba(128,128,128,.12);font-size:12px;color:var(--mut);text-align:center";
-  const img=new Image();img.alt="Foto da publicação";img.style.cssText="width:100%;display:block";
-  const set=d=>{if(typeof d==="string"&&d.startsWith("data:image/jpeg;base64,")){img.src=d;w.textContent="";w.style.background="none";w.append(img)}else{w.style.padding="18px";w.textContent="📷 Foto indisponível"}};
+  const w=el("button","fth");w.type="button";w.setAttribute("aria-label","Ver foto da publicação");
+  let data=null;
+  const set=d=>{if(typeof d==="string"&&d.startsWith("data:image/jpeg;base64,")){data=d;const img=new Image();img.alt="";img.src=d;w.textContent="";w.append(img)}else{w.textContent="Foto indisponível";w.disabled=true}};
+  w.onclick=()=>{if(data)openFoto(data)};
   if(photoCache[id])set(photoCache[id]);
   else{
-    w.style.padding="18px";w.textContent="Carregando foto…";
-    (photoReq[id]=photoReq[id]||db.doc("fotos/"+id).get().then(s=>{const d=s.exists&&(s.data()||{}).d;if(d)photoCache[id]=d;return d})).then(set).catch(()=>{delete photoReq[id];w.textContent="📷 Foto indisponível"});
+    w.textContent="…";
+    (photoReq[id]=photoReq[id]||db.doc("fotos/"+id).get().then(s=>{const d=s.exists&&(s.data()||{}).d;if(d)photoCache[id]=d;return d})).then(set).catch(()=>{delete photoReq[id];w.textContent="Foto indisponível";w.disabled=true});
   }
   return w;
 }
+$("#fotoBtn").prepend(ico("camera"));$("#share").prepend(ico("dumbbell"));$("#fprevx").append(ico("x"));
 $("#fotoBtn").onclick=()=>$("#fotoIn").click();
 $("#fotoIn").onchange=async e=>{
   const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
@@ -1954,25 +2012,38 @@ async function renderPosts(snap){
   let ps={};try{ps=await user.profiles([...new Set(list.map(x=>x.uid))])}catch(e){}
   f.textContent="";
   list.forEach(x=>{
-    const c=el("div","card"),hd=el("div","p");
-    hd.append(whoEl(x.uid,ps[x.uid]&&ps[x.uid].name),
-      el("span",null,new Date(x.ts).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})));
-    if(x.pr){
-      c.classList.add("prc");
-      const pb=el("div");pb.style.cssText="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px";
-      pb.append(el("span","pr","🏆 PR"),el("b",null,x.pr.ex+" · "+fkg(x.pr.kg)));
-      if(x.pr.prev!=null&&x.pr.kg>x.pr.prev)pb.append(el("span","tag","+"+fkg(x.pr.kg-x.pr.prev)));
-      c.append(pb);
+    const mineP=x.uid===uid,c=el("article","post");
+    const nome=mineP?(prof&&prof.nick)||"Você":dname(x.uid,ps[x.uid]&&ps[x.uid].name);
+    const hd=el("div","ph2"),who=el("button","pwho");who.type="button";who.setAttribute("aria-label","Ver perfil e PRs de "+nome);
+    const nm=el("div","nm2"),tm=el("small",null,ago(x.ts));tm.dataset.ts=x.ts;tm.title=new Date(x.ts).toLocaleString("pt-BR");
+    nm.append(el("b",null,nome),tm);who.append(avatar(pubOf(x.uid),44),nm);who.onclick=()=>openProfile(x.uid);hd.append(who);
+    if(mineP){
+      const del=icb("trash","pdel","Apagar publicação",async()=>{if(!await ask("Apagar esta publicação?","Apagar"))return;
+        try{await db.doc("posts/"+uid).set({items:mine.filter(y=>String(y.id||y.ts)!==x.id)});if(x.foto)db.doc("fotos/"+x.foto).delete().catch(()=>{})}catch(e){toast("Não foi possível apagar")}});
+      hd.append(del);
     }
-    c.append(hd);if(x.text)c.append(el("div",null,x.text));if(x.foto)c.append(fotoEl(x.foto));
-    if(x.uid===uid){
-      const a=el("a",null,"Apagar");a.style.cssText="font-size:12px;color:var(--ac);cursor:pointer;display:inline-block;margin-top:6px";
-      a.onclick=async()=>{if(!await ask("Apagar esta publicação?","Apagar"))return;
-        try{await db.doc("posts/"+uid).set({items:mine.filter(y=>String(y.id||y.ts)!==x.id)});if(x.foto)db.doc("fotos/"+x.foto).delete().catch(()=>{})}catch(e){toast("Não foi possível apagar")}};
-      c.append(a);
-    }
+    c.append(hd);
+    if(x.text||x.foto){const bd=el("div","pbody");if(x.text)bd.append(el("div","ptx",x.text));else bd.append(el("div","ptx"));if(x.foto)bd.append(fotoEl(x.foto));c.append(bd)}
+    const ws=wkSummary(x.text),chips=el("div","fchips");
+    if(ws){const ch=el("span","fch");ch.append(ico("dumbbell"),el("span",null,ws));chips.append(ch)}
+    if(x.pr){const ch=el("span","fch gold");ch.title=x.pr.ex;ch.append(ico("trophy"),el("span",null,"Novo PR · "+fkg(x.pr.kg)));chips.append(ch)}
+    if(chips.children.length)c.append(chips);
     f.append(c);
   });
+}
+function ago(ts){
+  const s=Math.max(0,(Date.now()-ts)/1000);
+  if(s<60)return"agora";if(s<3600)return"há "+Math.floor(s/60)+" min";if(s<86400)return"há "+Math.floor(s/3600)+"h";if(s<604800)return"há "+Math.floor(s/86400)+" d";
+  return new Date(ts).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"});
+}
+setInterval(()=>document.querySelectorAll("#feed [data-ts]").forEach(n=>n.textContent=ago(+n.dataset.ts)),60000);
+// Resumo do treino compartilhado ("Treino de hoje (Seg) — Nome" + linhas "• exercício")
+function wkSummary(t){
+  const m=/^Treino de hoje \([^)]*\)(?: — ([^\n]*))?/m.exec(t||"");
+  if(!m)return null;
+  const n=(t.match(/^• /gm)||[]).length;
+  if(!n)return null;
+  return((m[1]||"").trim()||"Treino")+" · "+n+" ex";
 }
 async function initFeed(){
   msg("Carregando…");feedState("",false);
@@ -1986,7 +2057,7 @@ async function initFeed(){
   if(canW===false)feedState("Você pode ler o feed, mas não tem permissão para publicar. Peça ao dono do app acesso para interagir.",false);
   else feedState("",true);
   cloudW=canW!==false;initCloud().catch(()=>{syncErr=true;updateSync()});
-  const t=setTimeout(()=>{if(!$("#feed .p"))msg("Não foi possível carregar o feed agora. Tente de novo mais tarde.")},10000);
+  const t=setTimeout(()=>{if(!$("#feed .post"))msg("Não foi possível carregar o feed agora. Tente de novo mais tarde.")},10000);
   feedUnsub=db.collection("posts").onSnapshot(s=>{if(!s.metadata||!s.metadata.fromCache)clearTimeout(t);renderPosts(s)},()=>{clearTimeout(t);msg("Erro ao carregar o feed.")});
 }
 $("#pub").onclick=async()=>{
@@ -2000,7 +2071,7 @@ $("#pub").onclick=async()=>{
     const next=[item,...mine];
     await db.doc("posts/"+uid).set({items:next.slice(0,30)});
     next.slice(30).forEach(y=>{if(y&&y.foto)db.doc("fotos/"+y.foto).delete().catch(()=>{})});
-    $("#txt").value="";$("#cnt").textContent="0/500";pendingPR=null;clearFoto();toast("Publicado!");
+    $("#txt").value="";cntUpd();pendingPR=null;clearFoto();toast("Publicado!");
   }catch(e){
     if(fid)db.doc("fotos/"+fid).delete().catch(()=>{});
     const c=e&&e.code;
@@ -2014,7 +2085,7 @@ $("#share").onclick=()=>{
   else if(!d.ex.length&&!d.groups.length){toast("Monte o treino de hoje na aba Treinos");return}
   else t="Treino de hoje ("+DL[today]+")"+(d.name?" — "+d.name:"")+(d.groups.length?"\n🎯 "+gnames(d):"")+
     d.ex.map(x=>"\n• "+x.n+(x.sr?" — "+x.sr:"")+(x.c?" @ "+x.c:"")).join("");
-  $("#txt").value=t.slice(0,500);$("#cnt").textContent=$("#txt").value.length+"/500";$("#txt").focus();
+  $("#txt").value=t.slice(0,500);cntUpd();$("#txt").focus();
 };
 renderToday();updateSync();initFeed();
 setTimeout(()=>{if(!prof&&!gotProf)needOnboard()},4500);
