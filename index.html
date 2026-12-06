@@ -202,7 +202,7 @@ h1{font-size:26px;letter-spacing:-.3px}
 :root{--ok:#1c9a5f}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ok:#43d08f}}
 :root[data-theme="dark"]{--ok:#43d08f}
-body.pg2 .hdr,body.pg2 .sub,body.pg3 .hdr,body.pg3 .sub,body.pg4 .hdr,body.pg4 .sub{display:none}
+body.pg2 .hdr,body.pg2 .sub,body.pg3 .hdr,body.pg3 .sub,body.pg4 .hdr,body.pg4 .sub,body.pg5 .hdr,body.pg5 .sub{display:none}
 .ic{display:inline-flex;width:18px;height:18px;flex:none;vertical-align:-3px}
 .ic svg{width:100%;height:100%;max-height:none;margin:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #v-plan button,#lib button,#v-plan input,#lib input{font-family:inherit}
@@ -467,6 +467,39 @@ button.gt .ic{width:12px;height:12px;opacity:.65}
 .fch .ic{width:17px;height:17px}
 .fch span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fch.gold{color:var(--gold);background:color-mix(in srgb,var(--gold) 15%,var(--card));border-color:color-mix(in srgb,var(--gold) 40%,transparent)}
+
+/* Redesign da aba Perfil */
+#v-prof button,#onb button{font-family:inherit}
+#v-prof button:focus-visible,#v-prof input:focus-visible+i{outline:2px solid var(--ac);outline-offset:2px}
+.pkh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 16px}
+.pkh h1{margin:0;font-size:30px;letter-spacing:-.5px}
+.pedit{display:inline-flex;align-items:center;gap:7px;border:0;background:none;color:var(--ac);font-size:16px;font-weight:700;padding:8px 2px;cursor:pointer}
+.pedit .ic{width:18px;height:18px}
+.pcd{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:18px}
+.pid{display:flex;align-items:center;gap:16px}
+.pid .av{width:76px;height:76px;font-size:32px}
+.pid h2{margin:0;font-size:24px;letter-spacing:-.3px;overflow-wrap:anywhere}
+.pid p{margin:4px 0 0;color:var(--mut);font-size:16px;overflow-wrap:anywhere}
+.pbdg{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pbdg span{padding:7px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);font-size:14px;font-weight:600}
+.pnew{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.pnew p{margin:0;color:var(--mut);font-size:15px}
+.pnew .btn{padding:12px 20px;border-radius:12px;font-size:15px;cursor:pointer}
+.ppr{background:var(--card);border:1px solid var(--ln);border-radius:16px;overflow:hidden;margin-top:16px}
+.pprh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px}
+.pprh h3{margin:0;font-size:17px}
+.pprh .sw{font-size:14px}
+.sw:has(input:disabled){opacity:.5}
+.pprr{display:flex;align-items:center;gap:12px;padding:15px 18px;border-top:1px solid var(--ln);font-size:17px}
+.pprr .ic{width:22px;height:22px;color:var(--mut)}
+.pprr span:nth-child(2){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pprr b{white-space:nowrap}
+.ppre{padding:15px 18px;border-top:1px solid var(--ln);color:var(--mut);font-size:15px}
+.pnote{margin:8px 4px 0;color:var(--mut);font-size:12.5px;line-height:1.4}
+.pacc{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:18px;margin-top:16px}
+.pacc h3{margin:0 0 10px;font-size:17px}
+#acct .em{color:var(--mut);font-size:15px;margin:0 0 16px;word-break:break-all}
+#acct button{width:100%;padding:13px;border-radius:12px;border:1px solid #e5484d;background:none;color:#e5484d;font-size:15px;font-weight:600;cursor:pointer}
 </style>
 </head>
 <body>
@@ -559,12 +592,14 @@ button.gt .ic{width:12px;height:12px;opacity:.65}
 </section>
 
 <section id="v-prof" class="hid">
-  <div class="card" style="margin-top:0"><div class="pcard" id="pview"></div></div>
-  <div class="card"><h2>Meu perfil</h2><div id="pformw"></div></div>
-  <div class="card"><h2>🏆 Meus PRs em destaque</h2><div id="ptop"></div>
-    <label class="rest" style="margin-top:8px"><input type="checkbox" id="pjoin"> Mostrar meus PRs para outras pessoas</label>
-    <small style="display:block;color:var(--mut);margin-top:6px">Seu apelido, foto, objetivo e PRs aparecem no ranking e no feed. Não coloque dados pessoais sensíveis.</small></div>
-  <div class="card"><h2>Conta</h2><div id="acct"></div></div>
+  <div class="pkh"><h1>Perfil</h1><button type="button" class="pedit" id="pedit"><span>Editar</span></button></div>
+  <div class="pcd" id="pview"></div>
+  <div class="ppr">
+    <div class="pprh"><h3>PRs em destaque</h3><label class="sw"><span>Mostrar PRs</span><input type="checkbox" id="pjoin"><i></i></label></div>
+    <div id="ptop"></div>
+  </div>
+  <p class="pnote">Seu apelido, foto, objetivo e PRs aparecem no ranking e no feed. Não coloque dados pessoais sensíveis.</p>
+  <div class="pacc"><h3>Conta</h3><div id="acct"></div></div>
 </section>
 <div id="onb" class="ov"><div class="bx"></div></div>
 <div id="sheet" aria-hidden="true"><div id="shh" role="button" aria-label="Fechar lista de exercícios"><i></i></div><div id="shb"></div><div id="shl"></div></div>
@@ -1026,6 +1061,7 @@ function profForm(host,init,isNew,done){
 }
 function needOnboard(){
   if(prof||$("#onb").classList.contains("show"))return;
+  $("#onb").onclick=null;
   const bx=$("#onb").firstElementChild;bx.textContent="";
   bx.append(el("h2",null,"Crie seu perfil"),el("div","empty","Escolha seu sexo para receber o corpo interativo e os treinos sugeridos para você. Todos os exercícios ficam disponíveis para todo mundo."));
   const h=el("div");bx.append(h);profForm(h,null,true,()=>$("#onb").classList.remove("show"));
@@ -1050,16 +1086,30 @@ function openProfile(id){
   const a=el("div","acts"),x=el("button","btn ghost","Fechar");x.onclick=()=>d.classList.remove("show");a.append(x);bx.append(a);
   d.onclick=ev=>{if(ev.target===d)d.classList.remove("show")};d.classList.add("show");
 }
+function openEdit(){
+  const o=$("#onb"),bx=o.firstElementChild;bx.textContent="";
+  bx.append(el("h2",null,prof?"Editar perfil":"Crie seu perfil"));
+  const h=el("div");bx.append(h);
+  profForm(h,prof,!prof,()=>o.classList.remove("show"));
+  const c=el("button","btn ghost","Cancelar");c.type="button";c.style.cssText="width:100%;margin-top:8px";c.onclick=()=>o.classList.remove("show");bx.append(c);
+  o.onclick=e=>{if(e.target===o)o.classList.remove("show")};
+  o.classList.add("show");
+}
+$("#pedit").onclick=openEdit;
 function renderProfile(){
   const v=$("#pview");if(!v)return;v.textContent="";
-  if(prof){v.append(avatar(prof,64));const t=el("div");t.append(el("h3",null,prof.nick));
-    t.append(el("small",null,(prof.sex==="f"?"♀ Corpo feminino":"♂ Corpo masculino")));
-    const tg=el("div");tg.style.marginTop="4px";[prof.goal,prof.level,prof.since&&("Treina há "+prof.since)].filter(Boolean).forEach(x=>tg.append(el("span","tag",x)));t.append(tg);v.append(t)}
-  else v.append(el("div","empty","Crie seu perfil abaixo."));
-  profForm($("#pformw"),prof,!prof);
+  $("#pedit").lastElementChild.textContent=prof?"Editar":"Criar";
+  if(prof){
+    const r=el("div","pid");r.append(avatar(prof,76));const t=el("div");t.style.minWidth="0";
+    t.append(el("h2",null,prof.nick));if(prof.bio)t.append(el("p",null,prof.bio));r.append(t);v.append(r);
+    const bd=el("div","pbdg");[prof.sex==="f"?"Feminino":"Masculino",prof.goal,prof.level,prof.since&&("Treina há "+prof.since)].filter(Boolean).forEach(x=>bd.append(el("span",null,x)));v.append(bd);
+  }else{
+    const n=el("div","pnew");n.append(el("p",null,"Crie seu perfil para aparecer no ranking e no feed."));
+    const b=el("button","btn","Criar perfil");b.type="button";b.onclick=openEdit;n.append(b);v.append(n);
+  }
   const tp=$("#ptop");tp.textContent="";const L=rankList().slice(0,3);
-  if(!L.length)tp.append(el("div","empty","Registre PRs na aba Treinos para eles aparecerem aqui."));
-  L.forEach(e=>{const r=el("div","prr"),n=el("div","nm");n.append(el("b",null,e.n));r.append(n,el("span","kg",fkg(e.kg)));tp.append(r)});
+  if(!L.length)tp.append(el("div","ppre","Registre PRs na aba Treinos para eles aparecerem aqui."));
+  L.forEach(e=>{const r=el("div","pprr"),nm=el("span");nm.title=e.n;nm.append(e.n+" · ",el("b",null,fkg(e.kg)));r.append(ico("trophy"),nm);tp.append(r)});
   $("#pjoin").checked=joinRank;$("#pjoin").disabled=!cloud||!cloudW;
 }
 function toggleJoin(v){setJoin(v);prsTs=Date.now();storePRs();push("prs");push("rank");renderRank();renderProfile()}
@@ -1928,7 +1978,7 @@ function tab(n){
   V.forEach((s,i)=>$(s).classList.toggle("hid",i!==n-1));
   [1,2,3,4,5].forEach(i=>$("#t"+i).classList.toggle("on",i===n));
   $(".sub").textContent=SUB[n-1];
-  document.body.classList.toggle("pg2",n===2);document.body.classList.toggle("pg3",n===3);document.body.classList.toggle("pg4",n===4);
+  document.body.classList.toggle("pg2",n===2);document.body.classList.toggle("pg3",n===3);document.body.classList.toggle("pg4",n===4);document.body.classList.toggle("pg5",n===5);
   if(n===1)renderToday();
   if(n===2)renderPlan();
   if(n===3)renderRank();
@@ -1983,7 +2033,7 @@ function fotoEl(id){
   }
   return w;
 }
-$("#fotoBtn").prepend(ico("camera"));$("#share").prepend(ico("dumbbell"));$("#fprevx").append(ico("x"));
+$("#pedit").prepend(ico("edit"));$("#fotoBtn").prepend(ico("camera"));$("#share").prepend(ico("dumbbell"));$("#fprevx").append(ico("x"));
 $("#fotoBtn").onclick=()=>$("#fotoIn").click();
 $("#fotoIn").onchange=async e=>{
   const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
