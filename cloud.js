@@ -76,7 +76,7 @@
       if (u) {
         $('#login').hidden = true;
         renderAcct(u);
-        if (!done) { done = true; res([db, { id: async () => u.uid, can: async () => true }]); }
+        if (!done) { done = true; res([db, { id: async () => u.uid, can: async () => true, profiles: async () => ({}) }]); }
       } else if (done) {
         location.reload();           // saiu da conta: recomeça limpo
       } else {
