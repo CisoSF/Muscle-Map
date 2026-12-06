@@ -367,6 +367,37 @@ button.gt .ic{width:12px;height:12px;opacity:.65}
 .wkx b{font-size:17px}
 .mc{display:inline-block;margin:6px 6px 0 0;padding:4px 10px;border-radius:9px;background:color-mix(in srgb,var(--tx) 8%,var(--card));color:var(--tx);font-size:13px;font-weight:600}
 @media (prefers-reduced-motion:reduce){.xc,.libbx,#lib,.sw i,.sw i::after{transition:none}}
+
+/* Modo treino ativo (foco) */
+:root{--gold:#b97a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gold:#f5b942}}
+:root[data-theme="dark"]{--gold:#f5b942}
+#wk .wkh{gap:10px;margin-bottom:4px}
+#wk .wkh h1{flex:1;font-size:26px;color:var(--tx);letter-spacing:-.3px}
+#wk .spill{font-size:12.5px;padding:6px 10px;gap:5px}
+#wk .wkclose{display:flex;align-items:center;justify-content:center}
+#wk .wkclose .ic{width:18px;height:18px}
+.wkt{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:24px 18px 18px;text-align:center;margin:14px 0 16px}
+.wkt #wktm{font-size:54px;margin:0;line-height:1.1;letter-spacing:-1px}
+.wks{color:var(--mut);margin:8px 0 18px;font-size:15px}
+#wk .wkt .btn{display:flex;align-items:center;justify-content:center;gap:10px;height:50px;margin:0;border-radius:12px;font-size:16px}
+.wkt .sq{display:inline-block;width:15px;height:15px;border-radius:3px;background:#fff}
+#wk .wkx{display:flex;align-items:flex-start;gap:14px;background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:16px;margin:0 0 12px}
+#wk .wkx.ok b{opacity:1;text-decoration:none}
+#wk .wkc{flex:none;width:30px;height:30px;margin-top:-1px;border-radius:50%;border:2px solid var(--mu);background:none;display:flex;align-items:center;justify-content:center;padding:0}
+#wk .wkx.ok .wkc{background:var(--ac);border-color:var(--ac)}
+#wk .wkc .ic{width:17px;height:17px;vertical-align:0}
+.wki{flex:1;min-width:0}
+.wki>b{display:block;font-size:18px;line-height:1.25}
+.wkg{margin-top:8px}
+.wkm{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.wkm .mc{margin:0}.wkm .pr{margin:0}
+.mc.ed{border:0;font-family:inherit;display:inline-flex;align-items:center;gap:8px;cursor:pointer;padding:6px 12px;font-size:15px}
+.mc .ic{width:14px;height:14px;opacity:.5}
+.nb{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:10px;font-size:14px;font-weight:700;color:var(--gold);background:color-mix(in srgb,var(--gold) 15%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);animation:nbin .35s cubic-bezier(.2,1.4,.4,1)}
+.nb .ic{width:17px;height:17px;opacity:1}
+@keyframes nbin{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.nb{animation:none}}
 </style>
 </head>
 <body>
@@ -1711,25 +1742,44 @@ function wkPick(){
     w.append(r);
   });
 }
+IC.medal='<circle cx="12" cy="9" r="5"/><path d="M9 13.5L7.5 20l4.5-2.5 4.5 2.5L15 13.5"/>';
+const ftimerH=ms=>{const s=Math.max(0,Math.floor(ms/1000));return[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(n=>String(n).padStart(2,"0")).join(":")};
 function wkRun(){
   clearInterval(wkT);const w=wkStart(),d=plan[wk.day];
-  w.append(wkHead(DL[wk.day]+(d.name?" · "+d.name:""),wkMin));
-  const tm=el("div",null,ftimer(Date.now()-wk.start));tm.id="wktm";w.append(tm);
-  const pg=el("div","empty");pg.style.textAlign="center";w.append(pg);
-  const bar=el("div","wkbar"),fill=el("i");bar.append(fill);w.append(bar);
-  const upd=()=>{pg.textContent=wk.done.length+" de "+d.ex.length+" exercícios feitos";fill.style.width=(d.ex.length?100*wk.done.length/d.ex.length:0)+"%"};upd();
-  wkT=setInterval(()=>{tm.textContent=ftimer(Date.now()-wk.start)},1000);
+  const h=el("div","wkh");h.append(el("h1",null,"Modo Treino"));
+  const sv=el("span","spill ok");sv.append(ico("cloudok"),tnode("Andamento salvo"));sv.title="Se você sair no meio, o treino continua de onde parou";
+  h.append(sv,icb("x","wkclose","Minimizar treino (o andamento fica salvo)",wkMin));w.append(h);
+  const tc=el("div","wkt"),tm=el("div",null,ftimerH(Date.now()-wk.start));tm.id="wktm";
+  const sub=el("div","wks");
+  const upd=()=>{sub.textContent=DL[wk.day]+(d.name?" · "+d.name:"")+" · "+wk.done.length+" de "+d.ex.length+" exercícios"};upd();
+  const fin=lbtn("x","Encerrar treino","btn",wkEnd);fin.firstChild.remove();fin.prepend(el("i","sq"));
+  tc.append(tm,sub,fin);w.append(tc);
+  wkT=setInterval(()=>{tm.textContent=ftimerH(Date.now()-wk.start)},1000);
   d.ex.forEach((x,i)=>{
-    const on0=wk.done.includes(i),r=el("div","card wkx"+(on0?" ok":"")),cb=el("button","wkc",on0?"✓":"");
-    cb.setAttribute("aria-label","Marcar "+x.n+" como feito");
-    cb.onclick=()=>{const k=wk.done.indexOf(i);if(k>=0)wk.done.splice(k,1);else wk.done.push(i);wkSave();const on=wk.done.includes(i);r.classList.toggle("ok",on);cb.textContent=on?"✓":"";upd();try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}};
-    const info=el("div");info.style.flex="1";info.append(el("b",null,x.n));
-    const mw=el("div");[x.sr,x.c?x.c+(/kg/i.test(x.c)?"":" kg"):""].filter(Boolean).forEach(t=>mw.append(el("span","mc",t)));
-    if(mw.childNodes.length)info.append(mw);
-    info.append(prChip(x.n,1));
+    const r=el("div","wkx"),cb=el("button","wkc"),info=el("div","wki"),meta=el("div","wkm");
+    cb.type="button";cb.setAttribute("aria-label","Marcar "+x.n+" como feito");
+    const paint=()=>{
+      const on=wk.done.includes(i);r.classList.toggle("ok",on);cb.textContent="";if(on)cb.append(ico("check"));cb.setAttribute("aria-pressed",String(on));
+      meta.textContent="";
+      const kg=parseKg(x.c),lab=[x.sr,kg!=null?fkg(kg):(x.c||"")].filter(Boolean).join(" · "),pk=prs[nkey(x.n)];
+      const chip=el("button","mc ed");chip.type="button";chip.append(tnode(lab||"Informar carga"),ico("edit"));
+      chip.setAttribute("aria-label","Editar carga de "+x.n);
+      chip.onclick=async()=>{
+        const v=await ask("Carga de "+x.n+" (kg):","Salvar",kg!=null?String(kg):"");if(v==null)return;
+        const k2=parseKg(v);if(k2==null){toast("Carga inválida");return}
+        x.c=String(k2);save();paint();
+      };
+      meta.append(chip);
+      if(on&&kg!=null&&(!pk||kg>pk.kg)){
+        const nb=el("span","nb");nb.append(ico("medal"),tnode(pk?"Novo PR! +"+fkg(kg-pk.kg).replace(" kg","")+" kg":"Primeiro PR!"));meta.append(nb);
+      }else if(pk)meta.append(prChip(x.n));
+    };
+    cb.onclick=()=>{const k=wk.done.indexOf(i);if(k>=0)wk.done.splice(k,1);else wk.done.push(i);wkSave();paint();upd();try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}};
+    info.append(el("b",null,x.n));
+    if(x.g&&N[x.g]){const g=el("div","wkg");g.append(el("span","gt sm",N[x.g]));info.append(g)}
+    info.append(meta);paint();
     r.append(cb,info);w.append(r);
   });
-  const fin=el("button","btn","⏹ Encerrar treino");fin.onclick=wkEnd;w.append(fin);
   const can=el("button","lnk","Cancelar treino");can.style.cssText="display:block;margin:10px auto 0";
   can.onclick=async()=>{if(!await ask("Cancelar este treino? Nada será salvo.","Cancelar treino"))return;wkClose()};
   w.append(can);
@@ -1750,7 +1800,7 @@ function wkFinish(){
     const x=d.ex[i];if(!x)return;
     const row=el("div","wkk"),nm=el("div");nm.style.flex="1";nm.append(el("b",null,x.n));
     const pk=prs[nkey(x.n)],sm=el("small",null,pk?"PR atual: "+fkg(pk.kg):"Sem PR ainda");sm.style.cssText="display:block;color:var(--mut)";nm.append(sm);
-    const inp=el("input","inp");inp.inputMode="decimal";inp.maxLength=7;inp.placeholder="kg";inp.setAttribute("aria-label","Carga de "+x.n);
+    const inp=el("input","inp");inp.inputMode="decimal";inp.maxLength=7;inp.placeholder="kg";inp.setAttribute("aria-label","Carga de "+x.n);{const k0=parseKg(x.c);if(k0!=null)inp.value=String(k0)}
     row.append(nm,inp);c.append(row);ins.push({x,inp});
   });
   w.append(c);
