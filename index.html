@@ -197,6 +197,176 @@ h1{font-size:26px;letter-spacing:-.3px}
 .exd{display:none;color:var(--mut);font-size:12px;margin-top:5px}
 .ex2.open .exd{display:block}
 .add2{flex:none;background:var(--ac);color:#fff;border:0;border-radius:99px;padding:9px 15px;font-weight:700;font-size:14px}
+
+/* ---- Redesign da aba Treinos ---- */
+:root{--ok:#1c9a5f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ok:#43d08f}}
+:root[data-theme="dark"]{--ok:#43d08f}
+body.pg2 .hdr,body.pg2 .sub{display:none}
+.ic{display:inline-flex;width:18px;height:18px;flex:none;vertical-align:-3px}
+.ic svg{width:100%;height:100%;max-height:none;margin:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#v-plan button,#lib button,#v-plan input,#lib input{font-family:inherit}
+#v-plan button:focus-visible,#lib button:focus-visible,#v-plan input:focus-visible+i{outline:2px solid var(--ac);outline-offset:2px}
+
+.thd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 14px}
+.thd h1{margin:0;font-size:30px;letter-spacing:-.5px}
+.spill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:7px 12px;border-radius:99px;border:1px solid;cursor:default;white-space:nowrap}
+.spill .ic{width:16px;height:16px}
+.spill.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card));border-color:color-mix(in srgb,var(--ok) 32%,transparent)}
+.spill.bsy{color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--card));border-color:color-mix(in srgb,var(--ac) 32%,transparent)}
+.spill.err{color:#e5484d;background:color-mix(in srgb,#e5484d 10%,var(--card));border-color:color-mix(in srgb,#e5484d 35%,transparent);cursor:pointer}
+.spill.loc{color:var(--mut);background:var(--card);border-color:var(--ln)}
+
+.stk{position:sticky;top:0;z-index:4;background:var(--bg);margin:0 -14px 14px;padding:2px 14px 12px;border-bottom:1px solid var(--ln)}
+.stabs{display:flex;gap:4px;padding:5px;border-radius:99px;background:var(--card);border:1px solid var(--ln)}
+.stabs button{flex:1;padding:11px 4px;border:0;border-radius:99px;background:none;color:var(--mut);font-size:14px;font-weight:600;white-space:nowrap;transition:background .15s,color .15s}
+.stabs button.on{background:var(--ac);color:#fff}
+.qb{display:grid;grid-template-columns:1fr 1.15fr;gap:12px;margin-top:12px}
+.qb button{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:12px;font-size:15px;font-weight:700;padding:0 10px}
+.qb1{border:1px solid var(--ln);background:var(--card);color:var(--tx)}
+.qb2{border:0}
+.qb .ic{width:19px;height:19px}
+
+.days2{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:18px}
+.dp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;padding:6px 0;border-radius:99px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font:inherit}
+.dp b{font-size:14px;font-weight:600}
+.dp small{font-size:11px;color:var(--mut);min-height:13px}
+.dp.td{border-color:color-mix(in srgb,var(--ac) 55%,var(--ln))}
+.dp.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.dp.on small{color:#fff;opacity:.92}
+
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.dtt{flex:1;min-width:0;display:flex;align-items:baseline;gap:6px;font-size:19px;font-weight:700;letter-spacing:-.2px}
+.dtt span{white-space:nowrap}
+.dtt input{flex:1;min-width:0;border:0;border-bottom:1px dashed transparent;background:none;color:var(--tx);font:inherit;font-size:19px;font-weight:700;padding:2px 0;border-radius:0}
+.dtt input::placeholder{color:var(--mut);font-weight:600}
+.dtt input:focus{outline:0;border-bottom-color:var(--ac)}
+.sw{position:relative;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut);cursor:pointer;flex:none}
+.sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sw i{position:relative;width:42px;height:25px;border-radius:99px;background:color-mix(in srgb,var(--tx) 22%,var(--card));transition:background .15s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .15s}
+.sw input:checked+i{background:var(--ac)}
+.sw input:checked+i::after{transform:translateX(17px)}
+.sw input:checked~span,.sw:has(input:checked) span{color:var(--tx)}
+
+.gts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.gt{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:9px;font-size:14px;font-weight:500;color:var(--ac);background:color-mix(in srgb,var(--ac) 13%,transparent);border:1px solid color-mix(in srgb,var(--ac) 42%,transparent);font-family:inherit}
+button.gt .ic{width:12px;height:12px;opacity:.65}
+.gt.sm{padding:3px 9px;font-size:12.5px;border-radius:8px}
+.gts .none{color:var(--mut);font-size:13px;padding:6px 0}
+.qa{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:16px}
+.qa button{display:inline-flex;align-items:center;gap:7px;padding:8px 0;border:0;background:none;color:var(--mut);font-size:15px;font-weight:500}
+.qa button .ic{width:19px;height:19px}
+.qa button:hover{color:var(--tx)}
+
+.xc{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:16px;margin-bottom:12px;position:relative;transition:transform .16s ease,box-shadow .16s}
+.xc.drag{transition:none;z-index:3;box-shadow:0 12px 30px rgba(0,0,0,.4);border-color:var(--ac)}
+.xt{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.xt b{font-size:18px;font-weight:700;line-height:1.25;letter-spacing:-.1px}
+.xh{flex:none;width:36px;height:36px;margin:-6px -8px 0 0;border:0;background:none;color:var(--mut);border-radius:10px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.xh:active{cursor:grabbing;color:var(--ac)}
+.xh .ic{width:21px;height:21px}
+.xm{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.xm .pr{margin:0}
+.xf{display:flex;align-items:center;gap:10px;margin-top:14px}
+.ci{display:inline-flex;align-items:center;gap:4px;padding:9px 14px;border-radius:11px;background:color-mix(in srgb,var(--tx) 8%,var(--card));font-weight:600;cursor:text}
+.ci input{border:0;background:none;color:var(--tx);font:inherit;font-size:16px;font-weight:600;padding:0;margin:0;min-width:0;width:auto;outline:0;border-radius:0}
+.ci input::placeholder{color:var(--mut);font-weight:500}
+.ci .u{color:var(--tx);font-size:16px;font-weight:600}
+.ci:focus-within{box-shadow:0 0 0 2px var(--ac)}
+.xd{margin-left:auto;flex:none;width:38px;height:38px;border:0;background:none;color:var(--mut);border-radius:10px;display:flex;align-items:center;justify-content:center}
+.xd:hover{color:#e5484d}
+.xd .ic{width:20px;height:20px}
+.hint{color:var(--mut);font-size:12.5px;text-align:center;margin:4px 0 8px}
+.emp{border:1.5px dashed var(--ln);border-radius:16px;padding:26px 18px;text-align:center;color:var(--mut);font-size:14px;line-height:1.45}
+.emp .btn{margin-top:14px;display:inline-flex;align-items:center;gap:7px}
+.restbox{border:1px solid var(--ln);background:var(--card);border-radius:16px;padding:28px 18px;text-align:center;font-size:18px;font-weight:700}
+.restbox small{display:block;margin-top:6px;color:var(--mut);font-weight:400;font-size:13px}
+
+/* Sugestões */
+.sugh{margin-bottom:14px}
+.sugh h2{margin:0 0 4px;font-size:20px;color:var(--tx)}
+.sugh p{margin:0 0 12px;color:var(--mut);font-size:14px;line-height:1.45}
+.wide{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:12px;font-size:15px}
+.sc{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:10px}
+.sc .dd{flex:none;width:46px;height:46px;border-radius:99px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,var(--card));border:1px solid color-mix(in srgb,var(--ac) 35%,transparent)}
+.sc.rs .dd{color:var(--mut);background:var(--bg);border-color:var(--ln)}
+.sc .mid{flex:1;min-width:0}
+.sc .mid b{display:block;font-size:16px;line-height:1.25}
+.sc .mid .gts{margin:7px 0 0;gap:6px}
+.sc .mid small{display:block;margin-top:7px;color:var(--mut);font-size:12.5px;line-height:1.4}
+.sc .use{flex:none;padding:9px 16px;border-radius:99px;border:1px solid var(--ac);background:none;color:var(--ac);font-weight:700;font-size:14px}
+.sc.rs .use{border-color:var(--ln);color:var(--mut)}
+
+/* Meus PRs */
+.prsum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.pst{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:14px 16px}
+.pst small{display:block;color:var(--mut);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.pst b{display:block;font-size:26px;margin-top:4px;letter-spacing:-.4px;color:var(--ac)}
+.pst span{display:block;color:var(--mut);font-size:12.5px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xh3{margin:0 0 12px;font-size:16px}
+.note{display:block;color:var(--mut);margin-top:10px;font-size:12.5px;line-height:1.45}
+#sp-prs .prf{margin-top:0}
+.lbl2{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin:18px 2px 8px}
+.pc{background:var(--card);border:1px solid var(--ln);border-radius:16px;margin-bottom:10px;overflow:hidden}
+.pch{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:0;background:none;color:var(--tx);text-align:left;font:inherit}
+.pch .nm{flex:1;min-width:0}
+.pch .nm b{display:block;font-size:16px;line-height:1.25}
+.pch .nm small{color:var(--mut);font-size:12.5px}
+.pch .kg{font-size:20px;font-weight:800;color:var(--ac);white-space:nowrap;letter-spacing:-.3px}
+.pch .ic{color:var(--mut);transition:transform .2s}
+.pc.open .pch>.ic{transform:rotate(180deg)}
+.pcb{display:none;padding:0 16px 14px;border-top:1px solid var(--ln)}
+.pc.open .pcb{display:block}
+.hr{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:14px;border-bottom:1px solid var(--ln)}
+.hr:last-of-type{border-bottom:0}
+.hr span{flex:1;color:var(--mut)}
+.hr b{font-variant-numeric:tabular-nums}
+.hr em{font-style:normal;font-size:12px;font-weight:700;color:var(--ok);min-width:52px;text-align:right}
+.pca{display:flex;gap:8px;margin-top:6px}
+.pca button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;height:40px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font-size:14px;font-weight:600}
+.pca button.dn{color:#e5484d}
+.pca .ic{width:17px;height:17px}
+
+/* Biblioteca (folha inferior) */
+#lib{position:fixed;inset:0;z-index:15;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+#lib.show{opacity:1;visibility:visible;transition:opacity .2s}
+.libbx{width:100%;max-width:560px;height:86vh;height:86dvh;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--ln);border-bottom:0;border-radius:24px 24px 0 0;padding:8px 16px 0;transform:translateY(40px);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+#lib.show .libbx{transform:none}
+.grip{display:block;width:44px;height:5px;border-radius:9px;background:var(--mu);margin:2px auto 8px}
+.libh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.libh h2{margin:0;font-size:22px;color:var(--tx)}
+.libh h2 span{color:var(--mut);font-weight:500;font-size:15px;margin-left:4px}
+.ib2{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--ln);background:var(--card);color:var(--tx);display:flex;align-items:center;justify-content:center}
+.libg{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none;flex:none}
+.libg::-webkit-scrollbar{display:none}
+.libg .chip{flex:none;white-space:nowrap;padding:8px 14px;font-size:14px;background:var(--card)}
+.libg .chip.on{background:var(--ac)}
+.libg .chip i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ac);margin-left:6px;vertical-align:2px}
+.libg .chip.on i{background:#fff}
+#lib .sch{flex:none;margin:2px 0 6px}
+.libs{flex:1;overflow-y:auto;overscroll-behavior:contain;margin:0 -16px;padding:0 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.lx{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--ln)}
+.lx:first-child{border-top:0}
+.lx .exl{cursor:pointer}
+.lx .exl b{font-size:16px}
+.add3{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:0;background:var(--ac);color:#fff}
+.add3.in{background:color-mix(in srgb,var(--ok) 16%,var(--card));color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.libc{margin-top:14px;padding-top:14px;border-top:1px solid var(--ln);display:flex;flex-direction:column;gap:10px}
+.libc h3{margin:0;font-size:15px}
+.libc .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.libc .btn{padding:13px}
+#prb{z-index:18}
+
+/* Modo treino (acabamento) */
+#wk .card{border-radius:16px;padding:14px 16px}
+#wktm{font-size:46px;letter-spacing:-1px}
+.wkbar{height:8px;border-radius:99px;background:color-mix(in srgb,var(--tx) 12%,var(--card));overflow:hidden;margin:6px 0 14px}
+.wkbar i{display:block;height:100%;width:0;background:var(--ac);border-radius:99px;transition:width .25s}
+.wkc{width:46px;height:46px;border-radius:50%;border-width:2px}
+.wkx b{font-size:17px}
+.mc{display:inline-block;margin:6px 6px 0 0;padding:4px 10px;border-radius:9px;background:color-mix(in srgb,var(--tx) 8%,var(--card));color:var(--tx);font-size:13px;font-weight:600}
+@media (prefers-reduced-motion:reduce){.xc,.libbx,#lib,.sw i,.sw i::after{transition:none}}
 </style>
 </head>
 <body>
@@ -210,48 +380,54 @@ h1{font-size:26px;letter-spacing:-.3px}
 </section>
 
 <section id="v-plan" class="hid">
-  <div class="syn" id="sync"></div>
-  <div class="card" id="wkcard" style="margin-top:0"></div>
-  <div class="days" id="days"></div>
-  <div class="card" style="margin-top:0">
-    <h2 id="pday">Segunda</h2>
-    <div class="dh">
-      <input class="inp" id="pname" maxlength="40" placeholder="Nome do treino (ex: Treino A)">
-      <label class="rest"><input type="checkbox" id="prest"> Descanso</label>
+  <div class="thd"><h1>Treinos</h1><button class="spill loc" id="spill" type="button"></button></div>
+
+  <div class="stk">
+    <div class="stabs" id="stabs" role="tablist" aria-label="Seções de treinos">
+      <button type="button" role="tab" class="on" aria-selected="true">Montar Semana</button>
+      <button type="button" role="tab" aria-selected="false">Sugestões</button>
+      <button type="button" role="tab" aria-selected="false">Meus PRs</button>
     </div>
-    <div id="pbody">
-      <div class="lbl">Grupos musculares</div>
-      <div class="mini">
-        <svg id="mf" viewBox="0 0 200 390" role="img" aria-label="Frente do corpo"></svg>
-        <svg id="mb" viewBox="0 0 200 390" role="img" aria-label="Costas do corpo"></svg>
-      </div>
-      <div class="chips" id="pgroups"></div>
-      <div id="psugw"><div class="lbl">Sugestões da biblioteca</div><div id="psug"></div></div>
-      <div class="lbl">Exercícios do dia</div>
-      <div id="pex"></div>
-      <div class="addr">
-        <input class="inp" id="pn" maxlength="60" placeholder="Adicionar exercício personalizado">
-        <input class="inp" id="psr" maxlength="40" placeholder="Séries x reps">
-        <input class="inp" id="pc" maxlength="40" placeholder="Carga (kg)">
-        <button class="btn" id="padd" aria-label="Adicionar exercício">+</button>
-      </div>
-    </div>
-    <div class="row">
-      <span class="cp">Copiar para <select class="inp sm" id="pcto" aria-label="Dia de destino"></select><button class="lnk" id="pcopy">OK</button></span>
-      <button class="lnk" id="pclear">Limpar dia</button>
+    <div class="qb">
+      <button type="button" class="qb1" id="psave"></button>
+      <button type="button" class="btn qb2" id="pgo"></button>
     </div>
   </div>
-  <div class="card" id="rec"></div>
-  <div class="card" id="week"></div>
-  <div class="card" id="prcard">
-    <h2>🏆 Meus PRs</h2>
-    <small style="color:var(--mut)">Seu recorde de carga em cada exercício. Ao digitar no treino uma carga maior que o recorde, o PR é atualizado e você pode compartilhar no Feed.</small>
-    <div id="prlist"></div>
-    <div class="prf">
-      <input class="inp" id="prn" list="exnames" maxlength="60" placeholder="Exercício (ex: Stiff)">
-      <input class="inp" id="prk" inputmode="decimal" maxlength="7" placeholder="kg">
-      <button class="btn" id="prgo">Registrar</button>
+
+  <div id="sp-week" role="tabpanel">
+    <div class="days2" id="days"></div>
+    <div class="dhead">
+      <div class="dtt"><span id="pday"></span><input id="pname" maxlength="40" placeholder="Nome do treino" aria-label="Nome do treino"></div>
+      <label class="sw"><span>Descanso</span><input type="checkbox" id="prest"><i></i></label>
     </div>
+    <div id="pbody">
+      <div class="gts" id="ptags"></div>
+      <div class="qa">
+        <button type="button" id="plib"></button>
+        <button type="button" id="pcopy"></button>
+        <button type="button" id="pclear"></button>
+      </div>
+      <div id="pex"></div>
+      <div class="hint" id="phint">Segure o ícone ↕ e arraste para reordenar os exercícios.</div>
+    </div>
+    <div class="restbox hid" id="prestmsg">Dia de descanso 💤<small>Desligue o botão “Descanso” para voltar a montar o treino deste dia.</small></div>
+  </div>
+
+  <div id="sp-sug" class="hid" role="tabpanel"></div>
+
+  <div id="sp-prs" class="hid" role="tabpanel">
+    <div class="prsum" id="prsum"></div>
+    <div class="xc">
+      <h3 class="xh3">Registrar PR</h3>
+      <div class="prf">
+        <input class="inp" id="prn" list="exnames" maxlength="60" placeholder="Exercício" aria-label="Exercício">
+        <input class="inp" id="prk" inputmode="decimal" maxlength="7" placeholder="kg" aria-label="Carga em kg">
+        <button class="btn" id="prgo">Registrar</button>
+      </div>
+      <small class="note">Seu recorde de carga em cada exercício. Ao digitar no treino uma carga maior que o recorde, o PR é atualizado e você pode compartilhar no Feed.</small>
+    </div>
+    <div class="lbl2">Histórico de recordes</div>
+    <div id="prlist"></div>
     <datalist id="exnames"></datalist>
   </div>
 </section>
@@ -290,6 +466,21 @@ h1{font-size:26px;letter-spacing:-.3px}
 </section>
 <div id="onb" class="ov"><div class="bx"></div></div>
 <div id="sheet" aria-hidden="true"><div id="shh" role="button" aria-label="Fechar lista de exercícios"><i></i></div><div id="shb"></div><div id="shl"></div></div>
+<div id="lib" aria-hidden="true"><div class="libbx" role="dialog" aria-modal="true" aria-label="Biblioteca de exercícios">
+  <i class="grip"></i>
+  <div class="libh"><h2>Biblioteca <span id="libday"></span></h2><button type="button" class="ib2" id="libx" aria-label="Fechar biblioteca"></button></div>
+  <div class="libg" id="libg"></div>
+  <div class="sch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="inp" id="libq" type="search" placeholder="Buscar em todos os exercícios…" aria-label="Buscar exercício"></div>
+  <div class="libs" id="libs">
+    <div id="libl"></div>
+    <div class="libc">
+      <h3>Exercício personalizado</h3>
+      <input class="inp" id="pn" maxlength="60" placeholder="Nome do exercício" aria-label="Nome do exercício">
+      <div class="two"><input class="inp" id="psr" maxlength="40" placeholder="Séries x reps" aria-label="Séries x reps"><input class="inp" id="pc" maxlength="40" inputmode="decimal" placeholder="Carga (kg)" aria-label="Carga em kg"></div>
+      <button type="button" class="btn" id="padd">Adicionar ao treino</button>
+    </div>
+  </div>
+</div></div>
 <div id="wk" hidden></div>
 <div id="login" hidden><div class="lbx">
 <h1>Muscle <span>Map</span></h1>
@@ -784,18 +975,7 @@ function tplDay(i){
 async function applyTpl(i){
   const days=i==null?[0,1,2,3,4,5,6]:[i];
   if(days.some(k=>!isBlank(plan[k]))&&!await ask(i==null?"Substituir a semana inteira pela sugestão?":"Substituir o treino de "+DL[i]+" pela sugestão?","Substituir"))return;
-  days.forEach(k=>plan[k]=tplDay(k));if(i!=null)pd=i;save();renderPlan();renderToday();toast("Sugestão aplicada");
-}
-function renderRec(){
-  const c=$("#rec");c.textContent="";
-  c.append(el("h2",null,"⭐ Sugestão para você"));
-  c.append(el("small",{}.x,"Treino sugerido para o seu perfil ("+(sex()==="f"?"feminino":"masculino")+"). É só um ponto de partida: todos os exercícios ficam disponíveis para você."));
-  c.lastChild.style.color="var(--mut)";
-  TPL[sex()].forEach((t,i)=>{
-    const r=el("button","wk");r.append(el("b",null,DK[i]),el("span",null,t.rest?"Descanso":t.n),el("em",null,t.rest?"":"Usar"));
-    r.onclick=()=>applyTpl(i);c.append(r);
-  });
-  const b=el("button","lnk","Aplicar semana toda");b.onclick=()=>applyTpl(null);c.append(b);
+  days.forEach(k=>plan[k]=tplDay(k));if(i!=null)pd=i;save();subTab=0;LS("mm_sp","0");renderPlan();renderToday();scrollTo(0,0);toast("Sugestão aplicada");
 }
 
 
@@ -889,27 +1069,6 @@ function refreshPRs(){
   document.querySelectorAll("[data-pk]").forEach(e=>{const r=prs[e.dataset.pk];e.textContent=r?"🏆 PR "+fkg(r.kg):"";e.classList.toggle("hid",!r)});
   renderPrs();
 }
-function renderPrs(){
-  const L=$("#prlist");if(!L)return;L.textContent="";
-  const ks=Object.keys(prs).sort((a,b)=>prs[b].ts-prs[a].ts);
-  if(!ks.length)L.append(el("div","empty","Nenhum PR ainda. Digite a carga que você levantou em um exercício do treino, ou registre abaixo."));
-  ks.forEach(k=>{
-    const r=prs[k],row=el("div","prr"),nm=el("div","nm");
-    nm.append(el("b",null,r.n));
-    nm.append(el("small",null,new Date(r.ts).toLocaleDateString("pt-BR")+(r.h.length>1?" · "+r.h.slice(-4).map(a=>fkg(a.kg).replace(" kg","")).join(" → ")+" kg":"")));
-    row.append(nm,el("span","kg",fkg(r.kg)));
-    const sh=el("button","ib","📣");sh.setAttribute("aria-label","Compartilhar no Feed");
-    sh.onclick=()=>{const m=r.h.length>1;sharePR({type:m?"pr":"first",name:r.n,kg:r.kg,prev:m?r.h[r.h.length-2].kg:null})};
-    const ed=el("button","ib","✎");ed.setAttribute("aria-label","Corrigir PR");
-    ed.onclick=async()=>{const v=parseKg(await ask("Corrigir o PR de "+r.n+" (kg):","Salvar",String(r.kg)));if(v==null)return;r.kg=v;r.h[r.h.length-1].kg=v;savePRs();refreshPRs()};
-    const del=el("button","ib","✕");del.setAttribute("aria-label","Apagar PR");
-    del.onclick=async()=>{if(!await ask("Apagar o PR de "+r.n+"?","Apagar"))return;delete prs[k];savePRs();refreshPRs()};
-    row.append(sh,ed,del);L.append(row);
-  });
-  const dl=$("#exnames");dl.textContent="";
-  const names=new Set();Object.values(E).forEach(a=>a.forEach(x=>names.add(x.split("|")[0])));plan.forEach(d=>d.ex.forEach(x=>names.add(x.n)));
-  [...names].sort((a,b)=>a.localeCompare(b,"pt-BR")).forEach(n=>{const o=document.createElement("option");o.value=n;dl.append(o)});
-}
 // diálogo próprio (confirm/prompt do navegador podem ser bloqueados dentro do app)
 function ask(text,ok,input){
   return new Promise(res=>{
@@ -954,16 +1113,17 @@ async function flush(kind){
 }
 function updateSync(){
   const cl=$("#cld");
-  if(cl){const busy=Object.values(W).some(w=>w.busy||w.dirty);cl.textContent=!cloud?"📱":!cloudW?"👀":syncErr?"⚠️":busy?"☁️…":"☁️✓";cl.title=!cloud?"Salvo só neste aparelho":syncErr?"Não foi possível sincronizar":busy?"Salvando…":"Sincronizado com sua conta"}
-  const e=$("#sync");if(!e)return;e.textContent="";
-  let t;
-  if(!cloud)t="📱 Salvo só neste aparelho. Entre na sua conta para sincronizar.";
-  else if(!cloudW)t="👀 Modo leitura: sem permissão para salvar na conta.";
-  else if(syncErr)t="⚠️ Não foi possível sincronizar.";
-  else if(Object.values(W).some(w=>w.busy||w.dirty))t="☁️ Salvando…";
-  else t="☁️ Sincronizado com sua conta";
-  e.append(el("span",null,t));
-  if(syncErr&&cloud&&cloudW){const b=el("button","lnk","Tentar de novo");b.onclick=()=>{syncErr=false;push("plan");push("prs");push("rank")};e.append(b)}
+  const busy=Object.values(W).some(w=>w.busy||w.dirty);
+  if(cl){cl.textContent=!cloud?"📱":!cloudW?"👀":syncErr?"⚠️":busy?"☁️…":"☁️✓";cl.title=!cloud?"Salvo só neste aparelho":syncErr?"Não foi possível sincronizar":busy?"Salvando…":"Sincronizado com sua conta"}
+  const p=$("#spill");if(!p)return;
+  let t,k,i;
+  if(!cloud){t="Salvo neste aparelho";k="loc";i="cloud"}
+  else if(!cloudW){t="Modo leitura";k="loc";i="cloud"}
+  else if(syncErr){t="Erro ao sincronizar · tentar de novo";k="err";i="warn"}
+  else if(busy){t="Salvando…";k="bsy";i="cloud"}
+  else{t="Salvo na nuvem";k="ok";i="cloudok"}
+  p.className="spill "+k;p.textContent="";p.append(ico(i),tnode(t));
+  p.title=!cloud?"Entre na sua conta para sincronizar":"";
 }
 function cleanPR(r){
   if(!r||typeof r.n!=="string"||typeof r.kg!=="number"||!(r.kg>0)||r.kg>1000)return null;
@@ -1219,117 +1379,302 @@ function renderToday(){
   else if(!d.groups.length&&!d.ex.length)t="Nenhum treino montado para hoje.";
   else t=gnames(d)||d.ex.length+" exercício"+(d.ex.length===1?"":"s");
   left.append(lab,el("div","tdt",t));
-  const a=el("button","lnk tde","✎ Editar");a.onclick=()=>{pd=today;tab(2)};
+  const a=el("button","lnk tde","✎ Editar");a.onclick=()=>{pd=today;subTab=0;LS("mm_sp","0");tab(2)};
   row.append(left,a);c.append(row);
   draw();
 }
 
-// ---- Aba Treinos ----
+// ---- Aba Treinos (3 sub-abas: Montar Semana | Sugestões | Meus PRs) ----
+const IC={
+  save:'<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>',
+  play:'<path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke-width="1.5"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  copy:'<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V7a2 2 0 012-2h8"/>',
+  trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12.5A1.5 1.5 0 008.5 21h7a1.5 1.5 0 001.5-1.5L18 7M9 7V4h6v3"/>',
+  sort:'<path d="M8 4v16M4.5 7.5L8 4l3.5 3.5M16 20V4M12.5 16.5L16 20l3.5-3.5"/>',
+  share:'<path d="M12 15V4M8 8l4-4 4 4M5 13v6a1 1 0 001 1h12a1 1 0 001-1v-6"/>',
+  edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+  chev:'<path d="M6 9l6 6 6-6"/>',
+  cloud:'<path d="M7 18a4 4 0 01-.5-7.97A5.5 5.5 0 0117 8.5 4.75 4.75 0 0117 18z"/>',
+  cloudok:'<path d="M7 18a4 4 0 01-.5-7.97A5.5 5.5 0 0117 8.5 4.75 4.75 0 0117 18z"/><path d="M9.5 13.2l2 2 3.5-3.7"/>',
+  warn:'<path d="M12 8v5M12 16.5v.5M10.3 4.5L3.5 17a2 2 0 001.7 3h13.6a2 2 0 001.7-3L13.7 4.5a2 2 0 00-3.4 0z"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>'
+};
+const ico=n=>{const w=document.createElement("span");w.className="ic";w.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>';return w};
+const tnode=s=>document.createTextNode(s);
+const icb=(n,cls,label,fn)=>{const b=el("button",cls);b.type="button";b.append(ico(n));if(label)b.setAttribute("aria-label",label);if(fn)b.onclick=fn;return b};
+const lbtn=(n,label,cls,fn)=>{const b=el("button",cls||"");b.type="button";b.append(ico(n),tnode(label));if(fn)b.onclick=fn;return b};
+
+let subTab=+LS("mm_sp")||0;if(!(subTab>=0&&subTab<=2))subTab=0;
+function setSub(i){subTab=i;LS("mm_sp",String(i));renderPlan();scrollTo(0,0)}
+$("#stabs").querySelectorAll("button").forEach((b,i)=>b.onclick=()=>setSub(i));
+$("#psave").append(ico("save"),tnode("Salvar semana"));
+$("#psave").onclick=()=>{save();toast("Semana salva ✅")};
+$("#plib").append(ico("plus"),tnode("Biblioteca"));
+$("#pcopy").append(ico("copy"),tnode("Copiar dia"));
+$("#pclear").append(ico("trash"),tnode("Limpar"));
+$("#libx").append(ico("x"));
+$("#spill").onclick=()=>{if(syncErr&&cloud&&cloudW){syncErr=false;push("plan");push("prs");push("rank")}};
+
 function renderDays(){
   const w=$("#days");w.textContent="";
   DK.forEach((k,i)=>{
-    const d=plan[i];
-    const b=el("button",(i===pd?"on":"")+(i===today?" td":""));
-    b.append(el("b",null,k),el("small",null,d.rest?"desc.":d.ex.length?d.ex.length+" ex":d.groups.length?d.groups.length+" gr":"—"));
+    const d=plan[i],b=el("button","dp"+(i===pd?" on":"")+(i===today?" td":""));
+    b.type="button";b.setAttribute("aria-pressed",String(i===pd));
+    b.setAttribute("aria-label",DL[i]+(i===today?" (hoje)":"")+(d.rest?", descanso":d.ex.length?", "+d.ex.length+" exercícios":""));
+    b.append(el("b",null,k),el("small",null,d.rest?"desc.":d.ex.length?d.ex.length+" ex":""));
     b.onclick=()=>{pd=i;renderPlan()};w.append(b);
   });
 }
-function field(lb,v,set,commit,ph){
-  const w=el("label","fl");w.append(el("span",null,lb));
-  const i=el("input","inp");i.value=v||"";i.maxLength=40;if(ph)i.placeholder=ph;
-  i.oninput=()=>{set(i.value.trim());save()};
-  if(commit)i.onchange=()=>commit();
-  w.append(i);return w;
+function chipIn(v,ph,label,set,commit,kg){
+  const w=el("label","ci"),i=el("input"),u=kg?el("span","u","kg"):null;
+  i.value=v||"";i.maxLength=40;i.placeholder=ph;i.setAttribute("aria-label",label);if(kg)i.inputMode="decimal";
+  const fit=()=>{i.style.width=(Math.max(ph.length,Math.min(16,i.value.length))+.6)+"ch";if(u)u.classList.toggle("hid",!/^[\d.,]+$/.test(i.value.trim()))};
+  i.oninput=()=>{set(i.value.trim());save();fit()};
+  if(commit)i.onchange=commit;
+  w.append(i);if(u)w.append(u);fit();return w;
 }
-function toggleGroup(k){
-  const d=plan[pd],i=d.groups.indexOf(k);
-  if(i<0)d.groups.push(k);else d.groups.splice(i,1);
-  save();renderPlan();renderToday();
+function dropGroup(k){
+  const d=plan[pd],i=d.groups.indexOf(k);if(i<0)return;
+  d.groups.splice(i,1);save();renderPlan();renderToday();
+}
+// arrastar para reordenar (ponteiro: toque ou mouse); setas do teclado também funcionam
+function dragSort(h,card,i,list,d){
+  h.onkeydown=e=>{
+    const dir=e.key==="ArrowUp"?-1:e.key==="ArrowDown"?1:0,j=i+dir;
+    if(!dir||j<0||j>=d.ex.length)return;
+    e.preventDefault();[d.ex[i],d.ex[j]]=[d.ex[j],d.ex[i]];save();renderPlan();
+    const n=$("#pex").children[j];if(n){const b=n.querySelector(".xh");if(b)b.focus()}
+  };
+  h.onpointerdown=e=>{
+    if(e.button>0)return;e.preventDefault();
+    const cards=[...list.children],sy=scrollY;
+    const R=cards.map(c=>{const r=c.getBoundingClientRect();return{t:r.top+sy,h:r.height}});
+    const gap=cards.length>1?R[1].t-(R[0].t+R[0].h):12,step=R[i].h+gap,y0=e.clientY+sy;
+    let ly=e.clientY,j=i,raf=0;
+    try{h.setPointerCapture(e.pointerId)}catch(_){}
+    card.classList.add("drag");
+    const upd=()=>{
+      const dy=ly+scrollY-y0;card.style.transform="translateY("+dy+"px)";
+      const c=R[i].t+R[i].h/2+dy;
+      j=R.filter((r,k)=>k!==i&&r.t+r.h/2<c).length;
+      cards.forEach((n,k)=>{if(k!==i)n.style.transform=(i<j&&k>i&&k<=j)?"translateY("+(-step)+"px)":(i>j&&k>=j&&k<i)?"translateY("+step+"px)":""});
+    };
+    const loop=()=>{
+      const top=$(".stk").getBoundingClientRect().bottom+24;
+      if(ly<top)scrollBy(0,-12);else if(ly>innerHeight-110)scrollBy(0,12);
+      upd();raf=requestAnimationFrame(loop);
+    };
+    loop();
+    h.onpointermove=ev=>{ly=ev.clientY};
+    h.onpointerup=h.onpointercancel=ev=>{
+      cancelAnimationFrame(raf);h.onpointermove=h.onpointerup=h.onpointercancel=null;
+      cards.forEach(n=>{n.style.transform=""});card.classList.remove("drag");
+      if(ev.type==="pointerup"&&j!==i){const m=d.ex.splice(i,1)[0];d.ex.splice(j,0,m);save();renderPlan();renderToday()}
+    };
+  };
+}
+function exCard(d,x,i,list){
+  const c=el("div","xc"),top=el("div","xt");
+  top.append(el("b",null,x.n));
+  const h=icb("sort","xh","Reordenar "+x.n+" (arraste, ou use as setas do teclado)");h.title="Arraste para reordenar";
+  top.append(h);
+  const m=el("div","xm");
+  if(x.g&&N[x.g])m.append(el("span","gt sm",N[x.g]));
+  m.append(prChip(x.n));
+  const f=el("div","xf");
+  f.append(chipIn(x.sr,"3x10","Séries x reps",v=>x.sr=v),chipIn(x.c,"kg","Carga (kg)",v=>x.c=v,()=>commitLoad(x),true));
+  const del=icb("trash","xd","Remover "+x.n,()=>{d.ex.splice(i,1);save();renderPlan();renderToday()});
+  f.append(del);
+  c.append(top,m,f);
+  dragSort(h,c,i,list,d);
+  return c;
+}
+function renderDay(){
+  const d=plan[pd];
+  $("#pday").textContent=DL[pd]+" ·";
+  const pn=$("#pname");if(pn.value!==d.name)pn.value=d.name;
+  $("#prest").checked=d.rest;
+  $("#pbody").classList.toggle("hid",d.rest);
+  $("#prestmsg").classList.toggle("hid",!d.rest);
+  const T=$("#ptags");T.textContent="";
+  if(!d.groups.length)T.append(el("span","none","Nenhum grupo muscular ainda. Eles aparecem ao adicionar exercícios."));
+  d.groups.forEach(k=>{
+    const b=el("button","gt");b.type="button";b.append(tnode(N[k]),ico("x"));
+    b.setAttribute("aria-label","Remover grupo "+N[k]);b.onclick=()=>dropGroup(k);T.append(b);
+  });
+  const L=$("#pex");L.textContent="";
+  if(!d.ex.length){
+    const e=el("div","emp",d.groups.length?"Nenhum exercício neste dia ainda.":"Nenhum exercício ainda. Abra a biblioteca para escolher por grupo muscular.");
+    e.append(document.createElement("br"),lbtn("plus","Abrir biblioteca","btn",libOpen));L.append(e);
+  }
+  d.ex.forEach((x,i)=>L.append(exCard(d,x,i,L)));
+  $("#phint").classList.toggle("hid",d.ex.length<2);
 }
 function renderPlan(){
-  renderDays();renderRec();renderWkCard();
-  const d=plan[pd];
-  $("#pday").textContent=DL[pd]+(pd===today?" · hoje":"");
-  $("#pname").value=d.name;$("#prest").checked=d.rest;
-  $("#pbody").classList.toggle("hid",d.rest);
-  const on=k=>d.groups.includes(k)?" sel":"";
-  body($("#mf"),"f",on,toggleGroup);body($("#mb"),"b",on,toggleGroup);
-  const g=$("#pgroups");g.textContent="";
-  Object.keys(N).forEach(k=>{const b=el("button","chip"+(d.groups.includes(k)?" on":""),N[k]);b.onclick=()=>toggleGroup(k);g.append(b)});
-  // exercícios
-  const L=$("#pex");L.textContent="";
-  if(!d.ex.length)L.append(el("div","empty","Nenhum exercício ainda. Escolha os grupos e toque nas sugestões, ou adicione o seu abaixo."));
-  d.ex.forEach((x,i)=>{
-    const r=el("div","pe"),top=el("div","pt");
-    top.append(el("b",null,x.n));
-    if(x.g)top.append(el("span","tag",N[x.g]));
-    [["↑",-1],["↓",1]].forEach(([s,dir])=>{
-      const a=el("button","ib",s);a.setAttribute("aria-label",dir<0?"Subir":"Descer");
-      a.disabled=i+dir<0||i+dir>=d.ex.length;
-      a.onclick=()=>{const j=i+dir;[d.ex[i],d.ex[j]]=[d.ex[j],d.ex[i]];save();renderPlan()};
-      top.append(a);
-    });
-    const del=el("button","ib","✕");del.setAttribute("aria-label","Remover");
-    del.onclick=()=>{d.ex.splice(i,1);save();renderPlan();renderToday()};top.append(del);
-    const f=el("div","pf"),pk=prs[nkey(x.n)];
-    f.append(field("Séries x reps",x.sr,v=>x.sr=v),field("Carga (kg)",x.c,v=>x.c=v,()=>commitLoad(x),pk?"PR "+fkg(pk.kg):"ex: 30"));
-    r.append(top,prChip(x.n,1),f);L.append(r);
-  });
-  // sugestões dos grupos escolhidos
-  const S=$("#psug");S.textContent="";const have=new Set(d.ex.map(x=>x.n));
-  d.groups.forEach(k=>{
-    const opts=E[k].map(s=>s.split("|")).filter(a=>!have.has(a[0]));
-    if(!opts.length)return;
-    const box=el("div","sg");box.append(el("div","lbl",N[k]));
-    const ch=el("div","chips");
-    opts.forEach(a=>{const b=el("button","chip add","+ "+a[0]);b.onclick=()=>{d.ex.push({n:a[0],sr:a[1],c:"",g:k});save();renderPlan();renderToday()};ch.append(b)});
-    box.append(ch);S.append(box);
-  });
-  $("#psugw").classList.toggle("hid",!S.childElementCount);
-  // copiar
-  const cs=$("#pcto");cs.textContent="";
-  DL.forEach((n,i)=>{if(i!==pd){const o=el("option",null,n);o.value=i;cs.append(o)}});
-  renderWeek();renderPrs();
+  $("#stabs").querySelectorAll("button").forEach((b,i)=>{b.classList.toggle("on",i===subTab);b.setAttribute("aria-selected",String(i===subTab))});
+  ["#sp-week","#sp-sug","#sp-prs"].forEach((s,i)=>$(s).classList.toggle("hid",i!==subTab));
+  renderWkCard();updateSync();renderDays();renderDay();libList();
+  if(subTab===1)renderSug();
+  renderPrs();
 }
-function renderWeek(){
-  const w=$("#week");w.textContent="";w.append(el("h2",null,"Sua semana"));
-  plan.forEach((d,i)=>{
-    const r=el("button","wk"+(i===pd?" on":""));
-    const t=el("span",null,d.rest?"Descanso":(d.name||gnames(d)||"—"));
-    if(!d.rest&&d.name&&d.groups.length)t.append(el("small",null," · "+gnames(d)));
-    r.append(el("b",null,DK[i]),t,el("em",null,!d.rest&&d.ex.length?d.ex.length+" ex":""));
-    r.onclick=()=>{pd=i;renderPlan();scrollTo({top:0,behavior:"smooth"})};
-    w.append(r);
-  });
-}
-$("#pname").oninput=e=>{plan[pd].name=e.target.value.slice(0,40);save();renderWeek();renderToday()};
+$("#pname").oninput=e=>{plan[pd].name=e.target.value.slice(0,40);save();renderToday()};
 $("#prest").onchange=e=>{plan[pd].rest=e.target.checked;save();renderPlan();renderToday()};
 function addCustom(){
   const n=$("#pn").value.trim();if(!n){$("#pn").focus();return}
   const nx={n:n.slice(0,60),sr:$("#psr").value.trim().slice(0,40),c:$("#pc").value.trim().slice(0,40),g:""};
-  plan[pd].ex.push(nx);
-  $("#pn").value=$("#psr").value=$("#pc").value="";save();renderPlan();renderToday();commitLoad(nx);
+  const d=plan[pd];d.rest=false;d.ex.push(nx);
+  $("#pn").value=$("#psr").value=$("#pc").value="";save();renderPlan();renderToday();toast("Adicionado a "+DL[pd]);commitLoad(nx);
 }
 $("#padd").onclick=addCustom;
+["#pn","#psr","#pc"].forEach(s=>$(s).onkeydown=e=>{if(e.key==="Enter")addCustom()});
+
+// ---- Copiar dia / Limpar ----
+function copyDay(){
+  const dl=$("#dlg"),bx=dl.firstElementChild;bx.textContent="";
+  bx.append(el("b",null,"Copiar "+DL[pd]+" para…"));
+  const g=el("div","chips");g.style.margin="12px 0";
+  DL.forEach((n,i)=>{
+    if(i===pd)return;
+    const b=el("button","chip",n);b.type="button";
+    b.onclick=async()=>{
+      dl.classList.remove("show");
+      if(!isBlank(plan[i])&&!await ask("Substituir o treino de "+n+"?","Substituir"))return;
+      plan[i]=JSON.parse(JSON.stringify(plan[pd]));save();toast("Copiado para "+n);renderPlan();renderToday();
+    };
+    g.append(b);
+  });
+  const a=el("div","acts"),c=el("button","btn ghost","Cancelar");c.onclick=()=>dl.classList.remove("show");a.append(c);
+  bx.append(g,a);dl.onclick=e=>{if(e.target===dl)dl.classList.remove("show")};dl.classList.add("show");
+}
+$("#pcopy").onclick=copyDay;
+$("#pclear").onclick=async()=>{
+  if(!await ask("Limpar o treino de "+DL[pd]+"?","Limpar"))return;
+  plan[pd]=blank();save();renderPlan();renderToday();
+};
+
+// ---- Biblioteca de exercícios (folha inferior) ----
+let libOn=false,libG=null;
+function libOpen(){
+  const d=plan[pd];libOn=true;
+  if(!libG||!N[libG]||d.groups.length&&!d.groups.includes(libG))libG=d.groups[0]||PRIO[sex()][0]||Object.keys(N)[0];
+  $("#libq").value="";
+  const L=$("#lib");L.classList.add("show");L.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";$("#libs").scrollTop=0;
+  libChips();libList();$("#libx").focus();
+}
+function libClose(){
+  if(!libOn)return;libOn=false;
+  const L=$("#lib");L.classList.remove("show");L.setAttribute("aria-hidden","true");
+  document.body.style.overflow=$("#wk").hidden?"":"hidden";
+  $("#plib").focus();
+}
+function libChips(){
+  const d=plan[pd],G=$("#libg");G.textContent="";
+  Object.keys(N).forEach(k=>{
+    const b=el("button","chip"+(k===libG?" on":""),N[k]);b.type="button";
+    if(d.groups.includes(k))b.append(el("i"));
+    b.onclick=()=>{libG=k;$("#libq").value="";libChips();libList();$("#libs").scrollTop=0};
+    G.append(b);
+  });
+  const on=G.querySelector(".on");if(on&&on.scrollIntoView)on.scrollIntoView({inline:"center",block:"nearest"});
+}
+function libList(){
+  if(!libOn)return;
+  const d=plan[pd],L=$("#libl"),sc=$("#libs"),st=sc.scrollTop,q=nkey($("#libq").value);
+  const have=new Set(d.ex.map(x=>x.n));
+  $("#libday").textContent="· "+DL[pd];
+  L.textContent="";
+  let rows=[];
+  if(q){const seen=new Set();Object.keys(E).forEach(k=>E[k].forEach(s=>{const a=s.split("|");if(nkey(a[0]).includes(q)&&!seen.has(a[0])){seen.add(a[0]);rows.push([k,a])}}))}
+  else rows=E[libG].map(s=>[libG,s.split("|")]);
+  if(!rows.length)L.append(el("div","empty","Nenhum exercício encontrado. Adicione um personalizado abaixo."));
+  rows.forEach(([k,a])=>{
+    const n=a[0],sr=a[1],eq=a[2],lv=a[3],tip=a[4],r=el("div","lx"),l=el("div","exl");
+    l.append(el("b",null,n));
+    const sub=el("div","exs",[q?N[k]:"",sr,lv].filter(Boolean).join(" · "));sub.append(prChip(n));l.append(sub);
+    const det=[eq,tip].filter(Boolean).join(" · ");if(det)l.append(el("div","exd",det));
+    l.onclick=()=>r.classList.toggle("open");
+    const inn=have.has(n),b=icb(inn?"check":"plus","add3"+(inn?" in":""),(inn?"Já está no treino: ":"Adicionar ao treino: ")+n);
+    b.onclick=()=>{
+      if(have.has(n)){toast("Já está no treino de "+DL[pd]);return}
+      d.rest=false;if(!d.groups.includes(k))d.groups.push(k);
+      d.ex.push({n,sr:sr||"",c:"",g:k});save();renderPlan();renderToday();libChips();toast("Adicionado a "+DL[pd]);
+    };
+    r.append(l,b);L.append(r);
+  });
+  sc.scrollTop=st;
+}
+$("#plib").onclick=libOpen;
+$("#libx").onclick=libClose;
+$("#libq").oninput=libList;
+$("#lib").onclick=e=>{if(e.target===$("#lib"))libClose()};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&libOn&&!$("#dlg").classList.contains("show"))libClose()});
+
+// ---- Sugestões ----
+function renderSug(){
+  const c=$("#sp-sug");c.textContent="";
+  const h=el("div","sugh");
+  h.append(el("h2",null,"Sugestão para você"),el("p",null,"Semana sugerida para o seu perfil ("+(sex()==="f"?"feminino":"masculino")+"). É só um ponto de partida: todos os exercícios continuam disponíveis na biblioteca."));
+  h.append(lbtn("cal","Aplicar semana toda","btn wide",()=>applyTpl(null)));
+  c.append(h);
+  TPL[sex()].forEach((t,i)=>{
+    const r=el("div","sc"+(t.rest?" rs":""));
+    r.append(el("div","dd",DK[i]));
+    const mid=el("div","mid");mid.append(el("b",null,t.rest?"Descanso":t.n));
+    if(!t.rest){
+      const g=el("div","gts");t.g.forEach(k=>g.append(el("span","gt sm",N[k])));mid.append(g);
+      const ex=tplDay(i).ex.map(x=>x.n);
+      mid.append(el("small",null,ex.length+" exercícios · "+ex.slice(0,3).join(", ")+(ex.length>3?"…":"")));
+    }
+    const u=el("button","use","Usar");u.type="button";u.setAttribute("aria-label","Usar sugestão de "+DL[i]);u.onclick=()=>applyTpl(i);
+    r.append(mid,u);c.append(r);
+  });
+}
+
+// ---- Meus PRs ----
+function renderPrs(){
+  const L=$("#prlist");if(!L)return;L.textContent="";
+  const ks=Object.keys(prs).sort((a,b)=>prs[b].ts-prs[a].ts);
+  const sm=$("#prsum");sm.textContent="";
+  const top=ks.map(k=>prs[k]).sort((a,b)=>b.kg-a.kg)[0];
+  const tile=(lb,v,s)=>{const t=el("div","pst");t.append(el("small",null,lb),el("b",null,v));if(s)t.append(el("span",null,s));sm.append(t)};
+  tile("Recordes",String(ks.length),ks.length?"último em "+new Date(prs[ks[0]].ts).toLocaleDateString("pt-BR"):"nenhum ainda");
+  tile("Maior carga",top?fkg(top.kg):"—",top?top.n:"");
+  if(!ks.length)L.append(el("div","emp","Nenhum PR ainda. Digite a carga que você levantou em um exercício do treino, ou registre acima."));
+  ks.forEach(k=>{
+    const r=prs[k],c=el("div","pc");
+    const hd=el("button","pch");hd.type="button";hd.setAttribute("aria-expanded","false");
+    const nm=el("div","nm");nm.append(el("b",null,r.n),el("small",null,new Date(r.ts).toLocaleDateString("pt-BR")+(r.h.length>1?" · "+r.h.length+" registros":" · primeiro registro")));
+    hd.append(nm,el("span","kg",fkg(r.kg)),ico("chev"));
+    hd.onclick=()=>{const o=c.classList.toggle("open");hd.setAttribute("aria-expanded",String(o))};
+    const bd=el("div","pcb"),H=r.h.slice().reverse();
+    H.forEach((a,j)=>{
+      const prev=H[j+1],row=el("div","hr");
+      row.append(el("span",null,new Date(a.ts).toLocaleDateString("pt-BR")),el("b",null,fkg(a.kg)),el("em",null,prev&&a.kg>prev.kg?"+"+fkg(a.kg-prev.kg).replace(" kg","")+" kg":""));
+      bd.append(row);
+    });
+    const ac=el("div","pca");
+    ac.append(lbtn("share","Feed",null,()=>{const m=r.h.length>1;sharePR({type:m?"pr":"first",name:r.n,kg:r.kg,prev:m?r.h[r.h.length-2].kg:null})}));
+    ac.append(lbtn("edit","Corrigir",null,async()=>{const v=parseKg(await ask("Corrigir o PR de "+r.n+" (kg):","Salvar",String(r.kg)));if(v==null)return;r.kg=v;r.h[r.h.length-1].kg=v;savePRs();refreshPRs()}));
+    ac.append(lbtn("trash","Apagar","dn",async()=>{if(!await ask("Apagar o PR de "+r.n+"?","Apagar"))return;delete prs[k];savePRs();refreshPRs()}));
+    bd.append(ac);c.append(hd,bd);L.append(c);
+  });
+  const dl=$("#exnames");dl.textContent="";
+  const names=new Set();Object.values(E).forEach(a=>a.forEach(x=>names.add(x.split("|")[0])));plan.forEach(d=>d.ex.forEach(x=>names.add(x.n)));
+  [...names].sort((a,b)=>a.localeCompare(b,"pt-BR")).forEach(n=>{const o=document.createElement("option");o.value=n;dl.append(o)});
+}
 function manualPR(){
   const n=$("#prn").value.trim(),kg=parseKg($("#prk").value);
   if(!n){$("#prn").focus();return}
   if(kg==null){$("#prk").focus();toast("Informe a carga em kg");return}
   const res=registerPR(n,kg);$("#prn").value=$("#prk").value="";
-  if(res.type==="none")toast("Seu PR atual é "+fkg(res.prev)+". Use ✎ para corrigir.");else banner(res);
+  if(res.type==="none")toast("Seu PR atual é "+fkg(res.prev)+". Use Corrigir para alterar.");else banner(res);
   refreshPRs();
 }
 $("#prgo").onclick=manualPR;$("#prk").onkeydown=e=>{if(e.key==="Enter")manualPR()};
-["#pn","#psr","#pc"].forEach(s=>$(s).onkeydown=e=>{if(e.key==="Enter")addCustom()});
-$("#pcopy").onclick=async()=>{
-  const t=+$("#pcto").value,o=plan[t];
-  if((o.ex.length||o.groups.length||o.name)&&!await ask("Substituir o treino de "+DL[t]+"?","Substituir"))return;
-  plan[t]=JSON.parse(JSON.stringify(plan[pd]));save();toast("Copiado para "+DL[t]);renderPlan();renderToday();
-};
-$("#pclear").onclick=async()=>{
-  if(!await ask("Limpar o treino de "+DL[pd]+"?","Limpar"))return;
-  plan[pd]=blank();save();renderPlan();renderToday();
-};
 
 // ---- Modo treino: iniciar → marcar exercícios → encerrar → PRs → postar no feed ----
 const WK="mm_wk_v1";
@@ -1346,17 +1691,13 @@ function wkMin(){clearInterval(wkT);wkShow(false);renderWkCard()}
 function wkClose(){clearInterval(wkT);wk=null;wkSave();wkShow(false);renderWkCard();renderToday()}
 function wkOpen(){if(!wk)return;if(wk.end)wkFinish();else wkRun()}
 function renderWkCard(){
-  const c=$("#wkcard");if(!c)return;c.textContent="";
-  c.append(el("h2",null,"🏋️ Treino"));
-  if(wk){
-    c.append(el("div","empty","Treino em andamento: "+DL[wk.day]));
-    const b=el("button","btn","Continuar treino");b.onclick=wkOpen;c.append(b);return;
-  }
-  if(!plan.some((_,i)=>planReady(i))){c.append(el("div","empty","Monte os exercícios dos seus dias abaixo. Quando tiver um treino pronto, o botão de iniciar aparece aqui."));return}
-  c.append(el("div","empty","Sua semana salva sozinha. Pronto para treinar?"));
-  const r=el("div","wkbt"),sv=el("button","btn ghost","💾 Salvar semana"),go=el("button","btn","▶ Iniciar treino");
-  sv.onclick=()=>{save();toast("Semana salva ✅")};go.onclick=wkPick;
-  r.append(sv,go);c.append(r);
+  const g=$("#pgo");if(!g)return;g.textContent="";
+  g.append(ico("play"),tnode(wk?"Continuar treino":"Iniciar treino"));
+  g.onclick=()=>{
+    if(wk)return wkOpen();
+    if(!plan.some((_,i)=>planReady(i))){toast("Monte os exercícios de um dia para iniciar");return}
+    wkPick();
+  };
 }
 function wkPick(){
   const w=wkStart();w.append(wkHead("Qual treino você vai fazer?",()=>wkShow(false)));
@@ -1375,15 +1716,16 @@ function wkRun(){
   w.append(wkHead(DL[wk.day]+(d.name?" · "+d.name:""),wkMin));
   const tm=el("div",null,ftimer(Date.now()-wk.start));tm.id="wktm";w.append(tm);
   const pg=el("div","empty");pg.style.textAlign="center";w.append(pg);
-  const upd=()=>{pg.textContent=wk.done.length+" de "+d.ex.length+" exercícios feitos"};upd();
+  const bar=el("div","wkbar"),fill=el("i");bar.append(fill);w.append(bar);
+  const upd=()=>{pg.textContent=wk.done.length+" de "+d.ex.length+" exercícios feitos";fill.style.width=(d.ex.length?100*wk.done.length/d.ex.length:0)+"%"};upd();
   wkT=setInterval(()=>{tm.textContent=ftimer(Date.now()-wk.start)},1000);
   d.ex.forEach((x,i)=>{
     const on0=wk.done.includes(i),r=el("div","card wkx"+(on0?" ok":"")),cb=el("button","wkc",on0?"✓":"");
     cb.setAttribute("aria-label","Marcar "+x.n+" como feito");
     cb.onclick=()=>{const k=wk.done.indexOf(i);if(k>=0)wk.done.splice(k,1);else wk.done.push(i);wkSave();const on=wk.done.includes(i);r.classList.toggle("ok",on);cb.textContent=on?"✓":"";upd();try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}};
     const info=el("div");info.style.flex="1";info.append(el("b",null,x.n));
-    const meta=[x.sr,x.c?x.c+(/kg/i.test(x.c)?"":" kg"):""].filter(Boolean).join(" · ");
-    if(meta)info.append(el("small",null,meta));
+    const mw=el("div");[x.sr,x.c?x.c+(/kg/i.test(x.c)?"":" kg"):""].filter(Boolean).forEach(t=>mw.append(el("span","mc",t)));
+    if(mw.childNodes.length)info.append(mw);
     info.append(prChip(x.n,1));
     r.append(cb,info);w.append(r);
   });
@@ -1456,6 +1798,7 @@ function tab(n){
   V.forEach((s,i)=>$(s).classList.toggle("hid",i!==n-1));
   [1,2,3,4,5].forEach(i=>$("#t"+i).classList.toggle("on",i===n));
   $(".sub").textContent=SUB[n-1];
+  document.body.classList.toggle("pg2",n===2);
   if(n===1)renderToday();
   if(n===2)renderPlan();
   if(n===3)renderRank();
