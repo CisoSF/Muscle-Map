@@ -1,0 +1,6 @@
+Muscle Map (versão para celular)
+Todos os arquivos ficam juntos, sem pastas. A config do Firebase já está em firebase-config.js.
+Publique todos os arquivos no GitHub Pages e instale pelo Chrome.
+2) Publique todos os arquivos no GitHub Pages.
+3) Abra o link no Chrome > menu (3 pontos) > Instalar app.
+Regras do banco: conteúdo de firestore.rules (cole no Firebase > Firestore > Regras).
