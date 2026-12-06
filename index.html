@@ -202,7 +202,7 @@ h1{font-size:26px;letter-spacing:-.3px}
 :root{--ok:#1c9a5f}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ok:#43d08f}}
 :root[data-theme="dark"]{--ok:#43d08f}
-body.pg2 .hdr,body.pg2 .sub{display:none}
+body.pg2 .hdr,body.pg2 .sub,body.pg3 .hdr,body.pg3 .sub{display:none}
 .ic{display:inline-flex;width:18px;height:18px;flex:none;vertical-align:-3px}
 .ic svg{width:100%;height:100%;max-height:none;margin:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #v-plan button,#lib button,#v-plan input,#lib input{font-family:inherit}
@@ -398,6 +398,36 @@ button.gt .ic{width:12px;height:12px;opacity:.65}
 .nb .ic{width:17px;height:17px;opacity:1}
 @keyframes nbin{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.nb{animation:none}}
+
+/* Redesign da aba Ranking */
+.rkh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:8px 0 16px}
+.rkh h1{margin:0;font-size:30px;letter-spacing:-.5px}
+.rsub{margin:4px 0 0;color:var(--mut);font-size:15px}
+.rcld{flex:none;margin-top:8px;display:inline-flex}
+.rcld .ic{width:26px;height:26px}
+.rcld.ok{color:var(--mut)}.rcld.bsy{color:var(--ac)}.rcld.err{color:#e5484d}.rcld.loc{color:var(--mut)}
+.rjc{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:16px 18px;font-size:17px;font-weight:500;cursor:pointer}
+.rjc.off{opacity:.55}
+.rjc .sw{flex:none}
+.rnote{margin:8px 4px 0}
+.rpl{display:flex;gap:8px;overflow-x:auto;margin:18px -14px 14px;padding:2px 14px;scrollbar-width:none}
+.rpl::-webkit-scrollbar{display:none}
+.rpl .chip{flex:none;white-space:nowrap;padding:9px 16px;font-size:15px;background:var(--card);font-family:inherit}
+.rpl .chip.on{background:var(--ac)}
+.rpos{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:18px;margin-bottom:14px;font-size:17px}
+.rpos b{color:var(--ac)}
+.rpos small{color:var(--mut);font-size:13px}
+.rpos strong{font-size:24px;color:var(--ac);letter-spacing:-.4px;white-space:nowrap}
+.rpos.mut{color:var(--mut);font-size:15px}
+.rtab{background:var(--card);border:1px solid var(--ln);border-radius:16px;overflow:hidden}
+.rrw{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:0;border-top:1px solid var(--ln);background:none;color:var(--tx);font:inherit;text-align:left;cursor:pointer}
+.rrw:first-child{border-top:0}
+.rrw.me{background:color-mix(in srgb,var(--ac) 13%,var(--card))}
+.rps{flex:none;width:58px;font-weight:700;font-size:15px;color:var(--mut);white-space:nowrap}
+.rps.p1{color:var(--gold)}.rps.p3{color:#c4742a}.rps.pn{color:var(--tx);padding-left:8px}
+.rnm{flex:1;min-width:0;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rkg{flex:none;font-size:17px;font-weight:700;white-space:nowrap}
+#v-rank button:focus-visible,#v-rank .rjc:focus-within{outline:2px solid var(--ac);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -464,16 +494,12 @@ button.gt .ic{width:12px;height:12px;opacity:.65}
 </section>
 
 <section id="v-rank" class="hid">
-  <div class="card" style="margin-top:0">
-    <h2>🏅 Ranking de PRs</h2>
-    <select class="inp" id="rxs" aria-label="Exercício"></select>
-    <div id="rboard"></div>
-  </div>
-  <div class="card" id="rminec"><h2>Suas posições</h2><div id="rmine"></div></div>
-  <div class="card">
-    <label class="rest"><input type="checkbox" id="rjoin"> Aparecer no ranking</label>
-    <small style="display:block;color:var(--mut);margin-top:6px">Seu nome e seus PRs ficam visíveis para quem abrir o app. Cada pessoa informa os próprios valores. Desmarque para sair do ranking quando quiser.</small>
-  </div>
+  <div class="rkh"><div><h1>Ranking</h1><p class="rsub">PRs da comunidade por exercício</p></div><span class="rcld loc" id="rcld" role="img" aria-label="Estado da sincronização"></span></div>
+  <label class="rjc" id="rjc"><span>Aparecer no ranking</span><span class="sw"><input type="checkbox" id="rjoin"><i></i></span></label>
+  <small class="note rnote">Seu nome e seus PRs ficam visíveis para quem abrir o app. Cada pessoa informa os próprios valores. Desligue quando quiser sair.</small>
+  <div class="rpl hid" id="rpills" role="tablist" aria-label="Exercício"></div>
+  <div class="rpos hid" id="rpos"></div>
+  <div id="rboard"></div>
 </section>
 
 <section id="v-feed" class="hid">
@@ -1155,6 +1181,7 @@ function updateSync(){
   else{t="Salvo na nuvem";k="ok";i="cloudok"}
   p.className="spill "+k;p.textContent="";p.append(ico(i),tnode(t));
   p.title=!cloud?"Entre na sua conta para sincronizar":"";
+  const rc=$("#rcld");if(rc){rc.className="rcld "+k;rc.textContent="";rc.append(ico(i));rc.title=t}
 }
 function cleanPR(r){
   if(!r||typeof r.n!=="string"||typeof r.kg!=="number"||!(r.kg>0)||r.kg>1000)return null;
@@ -1252,55 +1279,60 @@ function rankInfo(name){
   const r=b.rows.find(x=>x.id===MEID());return r?{pos:r.pos,total:b.rows.length}:null;
 }
 const medal=n=>n===1?"🥇":n===2?"🥈":n===3?"🥉":n+"º";
+let rpLast=null;
 function renderRank(){
   if($("#v-rank").classList.contains("hid"))return;
-  const j=$("#rjoin"),sel=$("#rxs"),bd=$("#rboard"),mn=$("#rmine");
+  const j=$("#rjoin"),bd=$("#rboard"),pl=$("#rpills"),ps=$("#rpos");
   $("#pjoin").checked=joinRank;j.checked=joinRank;j.disabled=!cloud||!cloudW;
-  bd.textContent="";mn.textContent="";
+  $("#rjc").classList.toggle("off",!cloud||!cloudW);
+  bd.textContent="";ps.textContent="";
   if(!cloud){
-    sel.classList.add("hid");$("#rminec").classList.add("hid");
-    bd.append(el("div","empty","Entre na sua conta para ver e participar do ranking."));return;
+    pl.classList.add("hid");ps.classList.add("hid");
+    bd.append(el("div","emp","Entre na sua conta para ver e participar do ranking."));return;
   }
-  $("#rminec").classList.remove("hid");
-  if(rankErr)bd.append(el("div","empty","Não foi possível carregar o ranking agora."));
+  if(rankErr)bd.append(el("div","emp","Não foi possível carregar o ranking agora."));
   const m=boards(),arr=[...m.values()].sort((a,b)=>b.rows.length-a.rows.length||a.n.localeCompare(b.n,"pt-BR"));
   if(!arr.length){
-    sel.classList.add("hid");
-    if(!rankErr)bd.append(el("div","empty","Ainda não há PRs no ranking. Registre um PR na aba Treinos para ser o primeiro."));
-  }else{
-    sel.classList.remove("hid");
-    if(!rsel||!m.has(rsel))rsel=arr[0].k;
-    const sig=arr.map(b=>b.k+":"+b.rows.length).join("|");
-    if(sel.dataset.sig!==sig){
-      sel.textContent="";
-      arr.forEach(b=>{const o=el("option",null,b.n+" ("+b.rows.length+")");o.value=b.k;sel.append(o)});
-      sel.dataset.sig=sig;
-    }
-    sel.value=rsel;
-    const b=m.get(rsel);
-    const ids=b.rows.map(r=>r.id).filter(id=>id!==MEID()&&!names[id]&&!askedNames.has(id));
-    if(ids.length){
-      ids.forEach(i=>askedNames.add(i));
-      user.profiles(ids).then(ps=>{ids.forEach(i=>names[i]=(ps&&ps[i]&&ps[i].name)||"Alguém");renderRank()}).catch(()=>{ids.forEach(i=>names[i]="Alguém");renderRank()});
-    }
-    b.rows.forEach(r=>{
-      const me=r.id===MEID(),row=el("div","prr"+(me?" me":"")),nm=el("div","nm");
-      nm.append(el("b",null,dname(r.id,names[r.id])),el("small",null,r.ts?new Date(r.ts).toLocaleDateString("pt-BR"):""));
-      row.append(el("span","rp",medal(r.pos)),avatar(pubOf(r.id),30),nm,el("span","kg",fkg(r.kg)));row.style.cursor="pointer";row.onclick=()=>openProfile(r.id);
-      bd.append(row);
-    });
+    pl.classList.add("hid");ps.classList.add("hid");
+    if(!rankErr)bd.append(el("div","emp","Ainda não há PRs no ranking. Registre um PR na aba Treinos para ser o primeiro."));
+    return;
   }
-  const mine=[];m.forEach(b=>{const r=b.rows.find(x=>x.id===MEID());if(r)mine.push({b,r})});
-  if(!joinRank)mn.append(el("div","empty","Você está fora do ranking. Marque “Aparecer no ranking” abaixo para entrar."));
-  else if(!mine.length)mn.append(el("div","empty","Registre um PR na aba Treinos para entrar no ranking."));
-  mine.sort((a,c)=>a.r.pos-c.r.pos||c.b.rows.length-a.b.rows.length).forEach(({b,r})=>{
-    const row=el("button","wk"+(b.k===rsel?" on":""));
-    row.append(el("b",null,medal(r.pos)),el("span",null,b.n),el("em",null,r.pos+"º de "+b.rows.length+" · "+fkg(r.kg)));
-    row.onclick=()=>{rsel=b.k;renderRank();scrollTo({top:0,behavior:"smooth"})};
-    mn.append(row);
+  if(!rsel||!m.has(rsel))rsel=arr[0].k;
+  const sc=pl.scrollLeft;pl.textContent="";pl.classList.remove("hid");
+  arr.forEach(b=>{
+    const on=b.k===rsel,p=el("button","chip"+(on?" on":""),b.n);p.type="button";
+    p.setAttribute("role","tab");p.setAttribute("aria-selected",String(on));p.title=b.rows.length+" participante"+(b.rows.length===1?"":"s");
+    p.onclick=()=>{rsel=b.k;renderRank()};pl.append(p);
   });
+  pl.scrollLeft=sc;
+  if(rpLast!==rsel){rpLast=rsel;const on=pl.querySelector(".on");if(on&&on.scrollIntoView)on.scrollIntoView({inline:"center",block:"nearest"})}
+  const b=m.get(rsel),mine=b.rows.find(r=>r.id===MEID());
+  // sua posição
+  ps.classList.remove("hid");
+  if(!joinRank){ps.classList.add("mut");ps.append(el("span",null,"Você está fora do ranking"))}
+  else if(!mine){ps.classList.add("mut");ps.append(el("span",null,"Você ainda não tem PR em "+b.n))}
+  else{
+    ps.classList.remove("mut");
+    const l=el("span",null,"Sua posição · ");l.append(el("b",null,"#"+mine.pos));l.append(el("small",null," de "+b.rows.length));
+    ps.append(l,el("strong",null,fkg(mine.kg)));
+  }
+  // nomes dos outros participantes
+  const ids=b.rows.map(r=>r.id).filter(id=>id!==MEID()&&!names[id]&&!askedNames.has(id));
+  if(ids.length){
+    ids.forEach(i=>askedNames.add(i));
+    user.profiles(ids).then(p=>{ids.forEach(i=>names[i]=(p&&p[i]&&p[i].name)||"Alguém");renderRank()}).catch(()=>{ids.forEach(i=>names[i]="Alguém");renderRank()});
+  }
+  const tb=el("div","rtab");
+  b.rows.forEach(r=>{
+    const me=r.id===MEID(),row=el("button","rrw"+(me?" me":""));row.type="button";
+    const nick=me&&prof&&prof.nick?prof.nick+" (Você)":dname(r.id,names[r.id]);
+    const pos=el("span","rps p"+(r.pos<=3?r.pos:"n"),"#"+r.pos+(r.pos===1?" 🏆":r.pos===2?" 🥈":r.pos===3?" 🥉":""));
+    row.append(pos,avatar(pubOf(r.id),38),el("span","rnm",nick),el("b","rkg",fkg(r.kg)));
+    if(r.ts)row.title="PR de "+new Date(r.ts).toLocaleDateString("pt-BR");
+    row.onclick=()=>openProfile(r.id);tb.append(row);
+  });
+  bd.append(tb);
 }
-$("#rxs").onchange=e=>{rsel=e.target.value;renderRank()};
 $("#rjoin").onchange=e=>toggleJoin(e.target.checked);$("#pjoin").onchange=e=>toggleJoin(e.target.checked);
 
 const gnames=d=>d.groups.map(k=>N[k]).join(", ");
@@ -1848,7 +1880,7 @@ function tab(n){
   V.forEach((s,i)=>$(s).classList.toggle("hid",i!==n-1));
   [1,2,3,4,5].forEach(i=>$("#t"+i).classList.toggle("on",i===n));
   $(".sub").textContent=SUB[n-1];
-  document.body.classList.toggle("pg2",n===2);
+  document.body.classList.toggle("pg2",n===2);document.body.classList.toggle("pg3",n===3);
   if(n===1)renderToday();
   if(n===2)renderPlan();
   if(n===3)renderRank();
