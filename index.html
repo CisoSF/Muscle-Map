@@ -500,6 +500,29 @@ button.gt .ic{width:12px;height:12px;opacity:.65}
 .pacc h3{margin:0 0 10px;font-size:17px}
 #acct .em{color:var(--mut);font-size:15px;margin:0 0 16px;word-break:break-all}
 #acct button{width:100%;padding:13px;border-radius:12px;border:1px solid #e5484d;background:none;color:#e5484d;font-size:15px;font-weight:600;cursor:pointer}
+
+/* Curtidas e comentários */
+.pact{display:flex;align-items:center;gap:22px;margin-top:14px;padding-top:12px;border-top:1px solid var(--ln)}
+.pab{display:inline-flex;align-items:center;gap:7px;padding:4px 2px;border:0;background:none;color:var(--mut);font-size:15px;font-weight:600;cursor:pointer;min-height:32px}
+.pab .ic{width:21px;height:21px}
+.pab.on{color:var(--ac)}
+.pab.lk.on .ic svg{fill:currentColor}
+.cms{display:flex;flex-direction:column;gap:14px;margin-top:12px;padding-top:14px;border-top:1px solid var(--ln)}
+.cm{display:flex;gap:10px;align-items:flex-start}
+.cm>.av,.cm>button .av{width:32px;height:32px;font-size:13px}
+.cm>button{padding:0;border:0;background:none;color:inherit;cursor:pointer;flex:none}
+.cmb{flex:1;min-width:0}
+.cmh{display:flex;align-items:center;gap:6px}
+.cmh button{padding:0;border:0;background:none;color:var(--tx);font-size:14px;font-weight:700;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmh small{color:var(--mut);font-size:12px;flex:1}
+.cmh .pdel{width:28px;height:28px}.cmh .pdel .ic{width:16px;height:16px}
+.cmb p{margin:2px 0 0;font-size:15px;line-height:1.4;white-space:pre-wrap;word-break:break-word}
+.cmf{display:flex;gap:8px;align-items:center}
+.cmf input{flex:1;min-width:0;padding:11px 14px;border-radius:99px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;font-size:16px;outline:0}
+.cmf input:focus{border-color:var(--ac)}
+.cmf button{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--ac);color:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.cmf button .ic{width:19px;height:19px}
+.cmf button:disabled{opacity:.45}
 </style>
 </head>
 <body>
@@ -1561,6 +1584,9 @@ const IC={
   check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   camera:'<path d="M4 8.5A1.5 1.5 0 015.5 7H8l1.2-2h5.6L16 7h2.5A1.5 1.5 0 0120 8.5v9a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 17.5z"/><circle cx="12" cy="13" r="3.5"/>',
   dumbbell:'<path d="M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12"/>',
+  heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>',
+  comment:'<path d="M5 6a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2h-6l-4 4v-4H7a2 2 0 01-2-2z"/>',
+  send:'<path d="M4 12l16-8-6 16-2.5-6.5z"/>',
   trophy:'<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H5v1a3 3 0 003 3M16 6h3v1a3 3 0 01-3 3M12 13v4M8.5 20h7M10 17h4"/>'
 };
 const ico=n=>{const w=document.createElement("span");w.className="ic";w.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>';return w};
@@ -2045,7 +2071,8 @@ function msg(t){const f=$("#feed");f.textContent="";f.append(el("div","card",t))
 function feedState(t,ok){$("#pub").disabled=!ok;$("#fhint").textContent=t||""}
 let lastSnap=null;
 async function renderPosts(snap){
-  lastSnap=snap;
+  lastSnap=snap;const tok=++renderTok;
+  const ae=document.activeElement;if(ae&&ae.dataset&&ae.dataset.cin)focusKey=ae.dataset.cin;
   const all=[];
   snap.docs.forEach(d=>{
     const items=(d.data()||{}).items;
@@ -2060,6 +2087,7 @@ async function renderPosts(snap){
   const list=all.slice(0,60),f=$("#feed");
   if(!list.length){msg("Ainda não há publicações. Seja o primeiro!");return}
   let ps={};try{ps=await user.profiles([...new Set(list.map(x=>x.uid))])}catch(e){}
+  if(tok!==renderTok)return;
   f.textContent="";
   list.forEach(x=>{
     const mineP=x.uid===uid,c=el("article","post");
@@ -2069,7 +2097,7 @@ async function renderPosts(snap){
     nm.append(el("b",null,nome),tm);who.append(avatar(pubOf(x.uid),44),nm);who.onclick=()=>openProfile(x.uid);hd.append(who);
     if(mineP){
       const del=icb("trash","pdel","Apagar publicação",async()=>{if(!await ask("Apagar esta publicação?","Apagar"))return;
-        try{await db.doc("posts/"+uid).set({items:mine.filter(y=>String(y.id||y.ts)!==x.id)});if(x.foto)db.doc("fotos/"+x.foto).delete().catch(()=>{})}catch(e){toast("Não foi possível apagar")}});
+        try{await db.doc("posts/"+uid).set({items:mine.filter(y=>String(y.id||y.ts)!==x.id)});if(x.foto)db.doc("fotos/"+x.foto).delete().catch(()=>{});dropReactions(x)}catch(e){toast("Não foi possível apagar")}});
       hd.append(del);
     }
     c.append(hd);
@@ -2078,8 +2106,70 @@ async function renderPosts(snap){
     if(ws){const ch=el("span","fch");ch.append(ico("dumbbell"),el("span",null,ws));chips.append(ch)}
     if(x.pr){const ch=el("span","fch gold");ch.title=x.pr.ex;ch.append(ico("trophy"),el("span",null,"Novo PR · "+fkg(x.pr.kg)));chips.append(ch)}
     if(chips.children.length)c.append(chips);
+    c.append(actionsEl(x,ps));
     f.append(c);
   });
+}
+let likesMap={},cmtsMap={},renderTok=0,focusKey=null;
+const openCm=new Set(),drafts={};
+const pkey=x=>x.uid+"_"+x.id;
+const nameOf=(id,ps)=>id===uid?(prof&&prof.nick)||"Você":dname(id,ps&&ps[id]&&ps[id].name);
+function onLikes(s){
+  likesMap={};
+  s.docs.forEach(d=>{const v=d.data()||{};if(typeof v.p==="string"&&typeof v.u==="string")(likesMap[v.p]=likesMap[v.p]||new Set()).add(v.u)});
+  if(lastSnap)renderPosts(lastSnap);
+}
+function onCmts(s){
+  cmtsMap={};
+  s.docs.forEach(d=>{const v=d.data()||{};
+    if(typeof v.p==="string"&&typeof v.u==="string"&&typeof v.text==="string"&&typeof v.ts==="number")
+      (cmtsMap[v.p]=cmtsMap[v.p]||[]).push({id:d.id,u:v.u,text:v.text.slice(0,300),ts:v.ts})});
+  Object.values(cmtsMap).forEach(a=>a.sort((p,q)=>p.ts-q.ts));
+  if(lastSnap)renderPosts(lastSnap);
+}
+function toggleLike(x){
+  if(!db||!uid)return;
+  const k=pkey(x),ref=db.doc("curtidas/"+k+"_"+uid),has=likesMap[k]&&likesMap[k].has(uid);
+  (has?ref.delete():ref.set({p:k,a:x.uid,u:uid,ts:Date.now()})).catch(()=>toast("Não foi possível curtir"));
+}
+function sendComment(x,inp){
+  const t=inp.value.trim().slice(0,300),k=pkey(x);
+  if(!t||!db||!uid)return;
+  drafts[k]="";inp.value="";focusKey=k;
+  db.collection("comentarios").add({p:k,a:x.uid,u:uid,text:t,ts:Date.now()}).catch(()=>toast("Não foi possível comentar"));
+}
+function dropReactions(x){
+  const k=pkey(x),b=db.batch();
+  (cmtsMap[k]||[]).forEach(c=>b.delete(db.doc("comentarios/"+c.id)));
+  [...(likesMap[k]||[])].forEach(u=>b.delete(db.doc("curtidas/"+k+"_"+u)));
+  b.commit().catch(()=>{});
+}
+function actionsEl(x,ps){
+  const k=pkey(x),wrap=el("div"),likes=likesMap[k]||new Set(),cms=cmtsMap[k]||[],liked=likes.has(uid);
+  const bar=el("div","pact");
+  const lb=el("button","pab lk"+(liked?" on":""));lb.type="button";lb.setAttribute("aria-pressed",String(liked));lb.setAttribute("aria-label",liked?"Descurtir":"Curtir");
+  lb.append(ico("heart"),el("span",null,String(likes.size)));lb.onclick=()=>toggleLike(x);
+  const open=openCm.has(k),cb=el("button","pab"+(open?" on":""));cb.type="button";cb.setAttribute("aria-expanded",String(open));cb.setAttribute("aria-label","Comentários");
+  cb.append(ico("comment"),el("span",null,String(cms.length)));
+  cb.onclick=()=>{if(open)openCm.delete(k);else{openCm.add(k);focusKey=k}renderPosts(lastSnap)};
+  bar.append(lb,cb);wrap.append(bar);
+  if(open){
+    const box=el("div","cms");
+    cms.forEach(m=>{
+      const r=el("div","cm"),nome=nameOf(m.u,ps),ab=el("button");ab.type="button";ab.setAttribute("aria-label","Ver perfil de "+nome);ab.append(avatar(pubOf(m.u),32));ab.onclick=()=>openProfile(m.u);
+      const b=el("div","cmb"),h=el("div","cmh"),nb=el("button",null,nome);nb.type="button";nb.onclick=()=>openProfile(m.u);
+      h.append(nb,el("small",null,ago(m.ts)));
+      if(m.u===uid||x.uid===uid)h.append(icb("trash","pdel","Apagar comentário",async()=>{if(!await ask("Apagar este comentário?","Apagar"))return;db.doc("comentarios/"+m.id).delete().catch(()=>toast("Não foi possível apagar"))}));
+      b.append(h,el("p",null,m.text));r.append(ab,b);box.append(r);
+    });
+    const fm=el("form","cmf"),inp=el("input");inp.type="text";inp.maxLength=300;inp.placeholder="Escreva um comentário...";inp.setAttribute("aria-label","Escreva um comentário");inp.dataset.cin=k;inp.value=drafts[k]||"";
+    const sb=el("button");sb.type="submit";sb.setAttribute("aria-label","Enviar comentário");sb.append(ico("send"));sb.disabled=!inp.value.trim();
+    inp.oninput=()=>{drafts[k]=inp.value;sb.disabled=!inp.value.trim()};
+    fm.onsubmit=e=>{e.preventDefault();sendComment(x,inp);sb.disabled=true};
+    fm.append(inp,sb);box.append(fm);wrap.append(box);
+    if(focusKey===k)setTimeout(()=>{inp.focus();const n=inp.value.length;inp.setSelectionRange(n,n);focusKey=null},0);
+  }
+  return wrap;
 }
 function ago(ts){
   const s=Math.max(0,(Date.now()-ts)/1000);
@@ -2108,6 +2198,8 @@ async function initFeed(){
   else feedState("",true);
   cloudW=canW!==false;initCloud().catch(()=>{syncErr=true;updateSync()});
   const t=setTimeout(()=>{if(!$("#feed .post"))msg("Não foi possível carregar o feed agora. Tente de novo mais tarde.")},10000);
+  db.collection("curtidas").onSnapshot(onLikes,()=>{});
+  db.collection("comentarios").onSnapshot(onCmts,()=>{});
   feedUnsub=db.collection("posts").onSnapshot(s=>{if(!s.metadata||!s.metadata.fromCache)clearTimeout(t);renderPosts(s)},()=>{clearTimeout(t);msg("Erro ao carregar o feed.")});
 }
 $("#pub").onclick=async()=>{
