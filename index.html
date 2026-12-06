@@ -77,7 +77,7 @@ textarea{width:100%;min-height:70px;padding:10px;border-radius:10px;border:1px s
 .ph label{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px}
 .add1{float:right;border:1px solid var(--ac);color:var(--ac);background:none;border-radius:8px;padding:4px 10px;font-weight:700;font-size:12px;margin-left:8px}
 .tdt{margin-top:4px;font-size:15px}
-#toast{position:fixed;left:50%;bottom:78px;transform:translate(-50%,16px);background:var(--tx);color:var(--bg);padding:9px 16px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:9;max-width:90vw;text-align:center}
+#toast{position:fixed;left:50%;bottom:78px;transform:translate(-50%,16px);background:var(--tx);color:var(--bg);padding:9px 16px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:25;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 .pr{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--ac) 15%,var(--card));color:var(--ac);border:1px solid var(--ac);margin-right:4px;white-space:nowrap}
 .card.prc{border-color:var(--ac);border-width:2px}
@@ -135,6 +135,25 @@ textarea{width:100%;min-height:70px;padding:10px;border-radius:10px;border:1px s
 #lerr{color:#d33;font-size:13px;min-height:18px;margin:4px 0}
 #acct .em{color:var(--mut);font-size:13px;margin-bottom:8px;word-break:break-all}
 #acct button{padding:10px 14px;border-radius:10px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font-weight:600}
+
+#wk{position:fixed;inset:0;z-index:10;background:var(--bg);overflow:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(28px + env(safe-area-inset-bottom,0px))}
+#wk[hidden]{display:none}
+.wkw{max-width:560px;margin:0 auto}
+.wkh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.wkh h1{font-size:19px;margin:0;color:var(--ac)}
+.wkclose{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--ln);background:var(--card);color:var(--tx);font-size:16px}
+#wktm{font-size:40px;font-weight:800;text-align:center;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.wkx{display:flex;gap:12px;align-items:center}
+.wkc{flex:none;width:42px;height:42px;border-radius:12px;border:2px solid var(--ln);background:var(--bg);color:#fff;font-size:22px;font-weight:800}
+.wkx.ok .wkc{background:var(--ac);border-color:var(--ac)}
+.wkx.ok b{opacity:.55;text-decoration:line-through}
+.wkx small{display:block;color:var(--mut)}
+.wkk{display:flex;gap:10px;align-items:center;margin-top:10px}
+.wkk .inp{width:110px;flex:none}
+#wk .btn{width:100%;margin-top:10px;padding:13px}
+.wk:disabled{opacity:.45}
+.wkbt{display:flex;gap:10px;margin-top:4px}
+.wkbt .btn{margin-top:0}
 </style>
 </head>
 <body>
@@ -150,6 +169,7 @@ textarea{width:100%;min-height:70px;padding:10px;border-radius:10px;border:1px s
 
 <section id="v-plan" class="hid">
   <div class="syn" id="sync"></div>
+  <div class="card" id="wkcard" style="margin-top:0"></div>
   <div class="days" id="days"></div>
   <div class="card" style="margin-top:0">
     <h2 id="pday">Segunda</h2>
@@ -227,6 +247,7 @@ textarea{width:100%;min-height:70px;padding:10px;border-radius:10px;border:1px s
 </section>
 <div class="card"><h2>Conta</h2><div id="acct"></div></div>
 <div id="onb" class="ov"><div class="bx"></div></div>
+<div id="wk" hidden></div>
 <div id="login" hidden><div class="lbx">
 <h1>Muscle <span>Map</span></h1>
 <p class="sub">Entre para salvar seus treinos na nuvem.</p>
@@ -1141,7 +1162,7 @@ function toggleGroup(k){
   save();renderPlan();renderToday();
 }
 function renderPlan(){
-  renderDays();renderRec();
+  renderDays();renderRec();renderWkCard();
   const d=plan[pd];
   $("#pday").textContent=DL[pd]+(pd===today?" · hoje":"");
   $("#pname").value=d.name;$("#prest").checked=d.rest;
@@ -1224,6 +1245,123 @@ $("#pclear").onclick=async()=>{
   if(!await ask("Limpar o treino de "+DL[pd]+"?","Limpar"))return;
   plan[pd]=blank();save();renderPlan();renderToday();
 };
+
+// ---- Modo treino: iniciar → marcar exercícios → encerrar → PRs → postar no feed ----
+const WK="mm_wk_v1";
+let wk=null,wkT=null;
+try{const s=JSON.parse(LS(WK));if(s&&Number.isInteger(s.day)&&s.day>=0&&s.day<7&&Date.now()-s.start<18*3600e3)wk={day:s.day,start:+s.start,end:s.end?+s.end:0,done:Array.isArray(s.done)?s.done.filter(Number.isInteger):[]}}catch(e){}
+function wkSave(){LS(WK,wk?JSON.stringify(wk):null)}
+const fdur=ms=>{const m=Math.max(1,Math.round(ms/60000));return m>=60?Math.floor(m/60)+"h"+String(m%60).padStart(2,"0"):m+" min"};
+const ftimer=ms=>{const s=Math.max(0,Math.floor(ms/1000));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+const planReady=i=>!plan[i].rest&&plan[i].ex.length>0;
+function wkShow(on){$("#wk").hidden=!on;document.body.style.overflow=on?"hidden":""}
+function wkStart(){const o=$("#wk"),w=el("div","wkw");o.textContent="";o.append(w);o.scrollTop=0;wkShow(true);return w}
+function wkHead(t,fn){const h=el("div","wkh");h.append(el("h1",null,t));const x=el("button","wkclose","✕");x.setAttribute("aria-label","Fechar");x.onclick=fn;h.append(x);return h}
+function wkMin(){clearInterval(wkT);wkShow(false);renderWkCard()}
+function wkClose(){clearInterval(wkT);wk=null;wkSave();wkShow(false);renderWkCard();renderToday()}
+function wkOpen(){if(!wk)return;if(wk.end)wkFinish();else wkRun()}
+function renderWkCard(){
+  const c=$("#wkcard");if(!c)return;c.textContent="";
+  c.append(el("h2",null,"🏋️ Treino"));
+  if(wk){
+    c.append(el("div","empty","Treino em andamento: "+DL[wk.day]));
+    const b=el("button","btn","Continuar treino");b.onclick=wkOpen;c.append(b);return;
+  }
+  if(!plan.some((_,i)=>planReady(i))){c.append(el("div","empty","Monte os exercícios dos seus dias abaixo. Quando tiver um treino pronto, o botão de iniciar aparece aqui."));return}
+  c.append(el("div","empty","Sua semana salva sozinha. Pronto para treinar?"));
+  const r=el("div","wkbt"),sv=el("button","btn ghost","💾 Salvar semana"),go=el("button","btn","▶ Iniciar treino");
+  sv.onclick=()=>{save();toast("Semana salva ✅")};go.onclick=wkPick;
+  r.append(sv,go);c.append(r);
+}
+function wkPick(){
+  const w=wkStart();w.append(wkHead("Qual treino você vai fazer?",()=>wkShow(false)));
+  w.append(el("div","empty","Escolha o dia. Descanso e dias sem exercício ficam desativados."));
+  plan.forEach((d,i)=>{
+    const ok=planReady(i),r=el("button","wk"+(i===today?" on":""));
+    const t=el("span",null,d.rest?"Descanso":(d.name||gnames(d)||"—")+(i===today?" · hoje":""));
+    r.append(el("b",null,DK[i]),t,el("em",null,ok?d.ex.length+" ex":""));
+    r.disabled=!ok;
+    r.onclick=()=>{wk={day:i,start:Date.now(),end:0,done:[]};wkSave();wkRun()};
+    w.append(r);
+  });
+}
+function wkRun(){
+  clearInterval(wkT);const w=wkStart(),d=plan[wk.day];
+  w.append(wkHead(DL[wk.day]+(d.name?" · "+d.name:""),wkMin));
+  const tm=el("div",null,ftimer(Date.now()-wk.start));tm.id="wktm";w.append(tm);
+  const pg=el("div","empty");pg.style.textAlign="center";w.append(pg);
+  const upd=()=>{pg.textContent=wk.done.length+" de "+d.ex.length+" exercícios feitos"};upd();
+  wkT=setInterval(()=>{tm.textContent=ftimer(Date.now()-wk.start)},1000);
+  d.ex.forEach((x,i)=>{
+    const on0=wk.done.includes(i),r=el("div","card wkx"+(on0?" ok":"")),cb=el("button","wkc",on0?"✓":"");
+    cb.setAttribute("aria-label","Marcar "+x.n+" como feito");
+    cb.onclick=()=>{const k=wk.done.indexOf(i);if(k>=0)wk.done.splice(k,1);else wk.done.push(i);wkSave();const on=wk.done.includes(i);r.classList.toggle("ok",on);cb.textContent=on?"✓":"";upd();try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}};
+    const info=el("div");info.style.flex="1";info.append(el("b",null,x.n));
+    const meta=[x.sr,x.c?x.c+(/kg/i.test(x.c)?"":" kg"):""].filter(Boolean).join(" · ");
+    if(meta)info.append(el("small",null,meta));
+    info.append(prChip(x.n,1));
+    r.append(cb,info);w.append(r);
+  });
+  const fin=el("button","btn","⏹ Encerrar treino");fin.onclick=wkEnd;w.append(fin);
+  const can=el("button","lnk","Cancelar treino");can.style.cssText="display:block;margin:10px auto 0";
+  can.onclick=async()=>{if(!await ask("Cancelar este treino? Nada será salvo.","Cancelar treino"))return;wkClose()};
+  w.append(can);
+}
+async function wkEnd(){
+  const d=plan[wk.day],miss=d.ex.length-wk.done.length;
+  if(miss>0&&!await ask("Faltam "+miss+" exercício"+(miss===1?"":"s")+". Encerrar mesmo assim?","Encerrar"))return;
+  clearInterval(wkT);wk.end=Date.now();wkSave();wkFinish();
+}
+function wkFinish(){
+  clearInterval(wkT);if(!wk.end){wk.end=Date.now();wkSave()}
+  const w=wkStart(),d=plan[wk.day],dur=wk.end-wk.start;
+  w.append(wkHead("Treino concluído 🎉",wkMin));
+  const s=el("div","card");s.append(el("b",null,DL[wk.day]+(d.name?" · "+d.name:"")),el("div","empty","⏱ "+fdur(dur)+" · ✅ "+wk.done.length+" de "+d.ex.length+" exercícios"));w.append(s);
+  const c=el("div","card");c.append(el("h2",null,"🏆 PRs do treino"),el("div","empty","Digite a maior carga que você levantou em cada exercício. Deixe em branco o que não quiser registrar."));
+  const idx=wk.done.length?wk.done.slice().sort((a,b)=>a-b):d.ex.map((_,i)=>i),ins=[];
+  idx.forEach(i=>{
+    const x=d.ex[i];if(!x)return;
+    const row=el("div","wkk"),nm=el("div");nm.style.flex="1";nm.append(el("b",null,x.n));
+    const pk=prs[nkey(x.n)],sm=el("small",null,pk?"PR atual: "+fkg(pk.kg):"Sem PR ainda");sm.style.cssText="display:block;color:var(--mut)";nm.append(sm);
+    const inp=el("input","inp");inp.inputMode="decimal";inp.maxLength=7;inp.placeholder="kg";inp.setAttribute("aria-label","Carga de "+x.n);
+    row.append(nm,inp);c.append(row);ins.push({x,inp});
+  });
+  w.append(c);
+  const sv=el("button","btn","Salvar PRs");
+  sv.onclick=()=>{
+    for(const it of ins){if(it.inp.value.trim()&&parseKg(it.inp.value)==null){toast("Carga inválida em "+it.x.n);it.inp.focus();return}}
+    const res=[];ins.forEach(it=>{const kg=parseKg(it.inp.value);if(kg==null)return;const r=registerPR(it.x.n,kg);if(r)res.push(r)});
+    refreshPRs();wkDone(res);
+  };
+  const sk=el("button","btn ghost","Pular PRs");sk.onclick=()=>wkDone([]);
+  w.append(sv,sk);
+}
+function wkDone(res){
+  const w=wkStart();w.append(wkHead("Tudo certo 💪",wkClose));
+  const c=el("div","card");c.append(el("h2",null,"🏆 PRs"));
+  if(!res.length)c.append(el("div","empty","Nenhum PR registrado dessa vez."));
+  res.forEach(r=>{
+    const t=r.type==="pr"?"🏆 Novo PR! "+r.name+": "+fkg(r.kg)+" (antes "+fkg(r.prev)+", +"+fkg(r.kg-r.prev)+")"
+      :r.type==="first"?"🏆 PR registrado! "+r.name+": "+fkg(r.kg)+" — seu ponto de partida"
+      :r.name+": "+fkg(r.kg)+" — seu PR continua "+fkg(r.prev);
+    const l=el("div",null,t);l.style.margin="6px 0";c.append(l);
+  });
+  w.append(c);
+  const p=el("button","btn","📣 Postar no Feed");p.onclick=()=>wkPost(res);
+  const x=el("button","btn ghost","Fechar sem postar");x.onclick=wkClose;
+  w.append(p,x);
+}
+function wkPost(res){
+  const d=plan[wk.day],dur=wk.end-wk.start,nw=res.filter(r=>r.type!=="none");
+  let t="💪 Treino concluído — "+DL[wk.day]+(d.name?" · "+d.name:"")+"\n⏱ "+fdur(dur)+" · ✅ "+wk.done.length+"/"+d.ex.length+" exercícios";
+  nw.forEach(r=>{t+="\n🏆 "+(r.type==="pr"?"Novo PR":"PR registrado")+" no "+r.name+": "+fkg(r.kg)+(r.type==="pr"?" (+"+fkg(r.kg-r.prev).replace(" kg","")+" kg)":"")});
+  const nm=wk.done.map(i=>d.ex[i]&&d.ex[i].n).filter(Boolean).join(", ");
+  if(nm)t+="\n"+nm.slice(0,150);
+  const gain=r=>r.type==="pr"?r.kg-r.prev:0,best=nw.slice().sort((a,b)=>gain(b)-gain(a))[0];
+  pendingPR=best?{ex:best.name.slice(0,60),kg:best.kg,prev:best.prev}:null;
+  wkClose();
+  tab(4);$("#txt").value=t.slice(0,500);$("#cnt").textContent=$("#txt").value.length+"/500";$("#txt").focus();
+}
 
 // ---- Abas ----
 const V=["#v-body","#v-plan","#v-rank","#v-feed","#v-prof"];
